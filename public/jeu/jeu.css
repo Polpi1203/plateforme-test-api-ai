@@ -205,3 +205,5 @@ input[type=range] { width: 100%; accent-color: var(--rouge); }
 @keyframes pop { 0% { transform: scale(0) rotate(-30deg); opacity: 0 } 70% { transform: scale(1.35) rotate(8deg); opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
 @keyframes tombe { to { transform: translateY(110vh) rotate(720deg); } }
 .victoire-fermer { position: absolute; top: 8px; right: 12px; border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ardoise); }
+.victoire-code .btn.clair { color: var(--papier); border-color: #5a544f; }
+.victoire-code .btn.clair:hover { background: #2a2725; }

@@ -1,8 +1,8 @@
-# Labo API · jouer avec l’API d’OpenAI
+# Labo API · le Garage des Alpes a acheté une IA
 
-Un petit programme pour **voir de ses propres yeux** ce qu’on peut faire avec l’API d’un modèle de langage : discuter, extraire les champs d’une facture, décider, donner des outils au modèle, le laisser travailler en agent, chercher dans ses documents.
+**Et rien ne marche.** Dix pannes et un boss : à chaque niveau, une vraie requête à l’API d’OpenAI, cassée ou trop chère, que vous réparez vous-même. Un juge automatique vérifie, les étoiles tombent, et le classement de la classe s’affiche en direct.
 
-À chaque appel, un panneau montre **ce qui part vraiment** : la requête envoyée, la réponse reçue, les jetons, le prix et le temps.
+Vous apprenez en réparant : la requête, la clé, les codes d’erreur, le modèle sans mémoire, les jetons et le prix, l’extraction de factures, la décision avec un seuil, les outils, la boucle d’un agent, la recherche dans les documents. Le nom de la notion arrive **après** la réussite.
 
 Brevet fédéral en intelligence artificielle (BFIA) · Module 2.
 
@@ -18,7 +18,7 @@ Brevet fédéral en intelligence artificielle (BFIA) · Module 2.
 4. Le labo s’ouvre dans un nouvel onglet. S’il ne s’ouvre pas : en bas, onglet **PORTS**, ligne **Labo (3000)**, cliquez sur l’icône du globe.
 5. Dans le labo, cliquez sur **Clé API** (en haut à droite) et collez la clé donnée par l’enseignant.
 
-C’est tout. Commencez par l’atelier 0.
+C’est tout. Choisissez un nom de joueur, et cliquez sur **Y aller**.
 
 > Un Codespace, c’est un ordinateur prêté par GitHub, dans le navigateur. Le compte gratuit en offre largement assez pour ce labo. Quand vous avez fini : menu ☰ en haut à gauche → **Codespaces** → **Stop Current Codespace**.
 
@@ -51,20 +51,42 @@ La clé prouve à OpenAI qui paie l’appel. Deux façons de la donner au labo :
 
 ---
 
-## Les ateliers
+## Le jeu
 
-| | Atelier | Ce que vous faites | Ce que vous comprenez |
+| | Panne | Ce que vous réparez | Ce que vous apprenez |
 |---|---|---|---|
-| 0 | **Premier appel** | Envoyer une question, puis écrire la requête à la main et la casser | Un appel = un verbe, une adresse, une clé, un corps ; on paie des jetons |
-| 1 | **La discussion** | Discuter avec un assistant, changer sa consigne, couper la mémoire | Le modèle ne se souvient de rien : le programme renvoie tout, à chaque message |
-| 2 | **L’extraction** | Transformer une facture PDF en champs rangés, 5 fois de suite | Le format imposé, l’erreur qu’on mesure, le piège du champ absent |
-| 3 | **Décider** | Trier une boîte de 10 e-mails, avec un seuil de confiance | Une décision avec une probabilité mesurée ; ce qui passe à l’humain |
-| 4 | **Les outils** | Jouer le programme : exécuter vous-même ce que le modèle demande | Le modèle écrit, le programme agit |
-| 5 | **L’agent** | Donner un objectif et regarder la boucle travailler, valider à la fin | Agent = modèle + outils + boucle ; l’humain valide avant d’envoyer |
-| 6 | **Vos documents** | Répondre sans documents, avec tous, avec les bons passages | Chercher avant de répondre (RAG), et ce que ça change au prix |
-| → | **Aller plus loin** | Ouvrir le code, ajouter un outil, un champ, un document | Le labo n’a rien de magique : ce sont quelques fichiers de texte |
+| 1 | **Allô ?** | Une requête écrite à la main, avec trois erreurs | Verbe, adresse, clé, corps ; lire un message d’erreur |
+| 2 | **Le mot de passe** | Le modèle doit répondre un texte exact, 3 fois de suite | Un modèle ne répond pas toujours pareil ; la consigne |
+| 3 | **L’amnésique** | L’assistant a oublié le rendez-vous de la cliente | Le modèle ne se souvient de rien : on renvoie toute la conversation |
+| 4 | **Le radin** | Une petite question qui coûte beaucoup trop cher | Jetons, réflexion, taille du modèle : ce qui fait le prix |
+| 5 | **La facture** | Extraire 6 champs d’une facture PDF, juste, 3 fois | Le format imposé (schéma JSON) |
+| 6 | **Le piège** | Une facture sans IBAN, et le modèle en invente un | Autoriser « vide » plutôt que l’invention |
+| 7 | **Le trieur** | Trier 10 e-mails sans erreur automatique | Décision avec une probabilité, seuil, ce qui passe à l’humain |
+| 8 | **L’outil** | Le modèle ne sait pas lire l’agenda | Le modèle écrit, le programme agit (appel d’outil) |
+| 9 | **Vous êtes le programme** | Rendre au modèle le résultat de l’outil, à la main | La boucle : appel, résultat, réponse |
+| 10 | **Les documents** | Répondre juste avec le moins de texte possible | Chercher avant de répondre (RAG), par le sens (embeddings) |
+| BOSS | **L’agent** | Un agent qui doit faire un avoir… sans tout casser | Agent = modèle + outils + boucle ; l’humain valide |
+
+**Trois étoiles par panne** : réparée, bonus (un défi en plus), sans aide. Chaque réussite donne un code à recopier.
+
+**Marcel le mécano** apparaît quand ça bloque : il traduit les erreurs, donne un indice, ou demande à l’IA de lire votre requête. **ChatGPT, Claude ou Copilot sont permis**, comme au travail : le bouton « Copier pour ChatGPT / Claude » prépare tout. Mais l’étoile « sans aide » est perdue.
 
 Les entreprises, clients, factures et e-mails sont **inventés** (le Garage des Alpes SA, à Bulle, n’existe pas). N’envoyez pas de données réelles ou personnelles : tout ce que vous envoyez part chez OpenAI.
+
+## Le bac à sable
+
+Sept ateliers libres, sans juge ni étoiles, pour explorer à votre rythme (onglet **Bac à sable**) :
+
+| | Atelier | Ce que vous faites |
+|---|---|---|
+| 0 | **Premier appel** | Envoyer une question, puis écrire la requête à la main et la casser |
+| 1 | **La discussion** | Discuter avec un assistant, changer sa consigne, couper la mémoire |
+| 2 | **L’extraction** | Transformer une facture PDF en champs rangés, 5 fois de suite |
+| 3 | **Décider** | Trier une boîte de 10 e-mails, avec un seuil de confiance |
+| 4 | **Les outils** | Jouer le programme : exécuter vous-même ce que le modèle demande |
+| 5 | **L’agent** | Donner un objectif et regarder la boucle travailler, valider à la fin |
+| 6 | **Vos documents** | Répondre sans documents, avec tous, avec les bons passages |
+| → | **Aller plus loin** | Ouvrir le code, ajouter un outil, un champ, un document, une panne |
 
 ---
 
@@ -91,6 +113,8 @@ Les entreprises, clients, factures et e-mails sont **inventés** (le Garage des 
 Tout se règle dans des fichiers lisibles, avec des commentaires en français. Après un changement : enregistrez, rechargez la page.
 
 ```
+public/jeu/niveaux.js   les 10 pannes et le boss : ticket, requête de départ, indices, juge  ← lisez un juge
+public/jeu/        le reste du jeu : carte 3D, Marcel, étoiles et codes, éditeur
 ateliers/          les réglages de chaque atelier : consignes, documents, questions, outils, données  ← commencez ici
   config.js        les modèles proposés et leurs prix
 donnees/           les factures PDF et les documents du garage
@@ -98,6 +122,7 @@ exemples/          deux programmes sans interface : un appel, et un agent comple
 public/vues/       l'écran et la logique de chaque atelier
 public/js/api.js   le seul endroit qui appelle l'API (journal, jetons, prix)
 serveur.js         le petit serveur : il sert les pages et transmet vos appels à OpenAI, avec la clé
+classement.js      le tableau de la classe, à projeter
 ```
 
 Dans le terminal (avec la clé dans `.env`) :
@@ -107,14 +132,31 @@ node exemples/1-premier-appel.mjs "Bonjour, tu es qui ?"
 node exemples/2-agent-minimal.mjs
 ```
 
-La page **Aller plus loin** du labo donne six recettes pas à pas (une consigne, un champ, une question, un outil, un document, votre projet).
+La page **Aller plus loin** du labo donne sept recettes pas à pas (une consigne, un champ, une question, un outil, un document, une panne de plus, votre projet).
 
 ---
 
 ## Pour l’enseignant
 
+### Le classement en direct
+
+Dans votre propre Codespace (ou sur votre ordinateur), dans un **deuxième terminal** :
+
+```bash
+npm run classement
+```
+
+1. Onglet **PORTS** : sur la ligne **4000**, clic droit → **Port Visibility** → **Public**. Sinon les scores des étudiants n’arrivent pas.
+2. Copiez l’adresse de la ligne 4000 (elle finit par `-4000.app.github.dev`) et donnez-la à la classe : chacun la colle dans **Le classement de la classe**, sur la carte du jeu, puis **Rejoindre**.
+3. Ouvrez cette adresse dans un onglet et projetez-la : le tableau se met à jour tout seul (étoiles, puis pannes réparées, puis temps).
+
+Les scores sont gardés dans `classement.json` (ignoré par Git). Pour repartir de zéro : `npm run classement -- --zero`. Un Codespace s’arrête tout seul après 30 minutes sans activité dans l’éditeur, et le tableau avec : avant le cours, allongez ce délai dans GitHub → **Settings** → **Codespaces** → **Default idle timeout** (jusqu’à 240 minutes).
+
+### La clé et les coûts
+
 - Créez une clé **dédiée au cours**, dans un projet OpenAI à part, avec un **plafond de dépenses** (*Limits* du projet). Révoquez-la après le cours.
-- Avec le modèle par défaut (`gpt-6-luna`), un passage complet par les ateliers coûte quelques centimes par personne ; les modèles plus grands coûtent 10 à 20 fois plus. Le compteur en haut du labo montre la dépense de la session.
-- Avant le cours, testez l’atelier 3 : il utilise l’API *Decisions* (`POST /v1/decisions`), qui doit être ouverte sur la clé.
+- Avec le modèle par défaut (`gpt-6-luna`), un passage complet du jeu coûte quelques centimes par personne ; les modèles plus grands coûtent 10 à 20 fois plus (le niveau 4 part exprès de `gpt-6.2-sol`). Le compteur en haut du labo montre la dépense de la session.
+- Avant le cours, jouez au moins les niveaux 5 (facture PDF) et 7 (API *Decisions*, `POST /v1/decisions`, qui doit être ouverte sur la clé).
+- Les codes de réussite dépendent du nom du joueur : on ne peut pas recopier celui du voisin. Pour revoir un code, rouvrez le niveau réussi : il est affiché à côté du chrono.
 - Les modèles, prix et efforts de réflexion se changent dans `ateliers/config.js`.
 - Le labo n’appelle que quatre adresses de l’API (`/v1/responses`, `/v1/decisions`, `/v1/embeddings`, `/v1/models`) : la liste est dans `serveur.js`.

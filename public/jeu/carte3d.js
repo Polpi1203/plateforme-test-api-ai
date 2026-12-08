@@ -40,8 +40,8 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
 
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(0xcfe6f5)
-  scene.fog = new THREE.Fog(0xcfe6f5, 38, 70)
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200)
+  scene.fog = new THREE.Fog(0xcfe6f5, 45, 95)
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 260)
 
   scene.add(new THREE.HemisphereLight(0xeaf6ff, 0x6c8f4e, 1.6))
   const soleil = new THREE.DirectionalLight(0xfff2dc, 2.2)
@@ -55,13 +55,13 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
   const aleatoire = graine(7)
 
   // --- Le sol, un peu bosselé ---------------------------------------------------------------
-  const sol = new THREE.PlaneGeometry(60, 60, 40, 40)
+  const sol = new THREE.PlaneGeometry(110, 110, 60, 60)
   sol.rotateX(-Math.PI / 2)
   const p = sol.attributes.position
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i)
     const z = p.getZ(i)
-    const loin = Math.max(0, Math.hypot(x, z) - 16)
+    const loin = Math.max(0, Math.hypot(x, z) - 18)
     p.setY(i, (aleatoire() - 0.5) * 0.35 + loin * 0.25)
   }
   sol.computeVertexNormals()
@@ -91,8 +91,8 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
   // --- Les montagnes et les sapins ---------------------------------------------------------
   for (let i = 0; i < 16; i++) {
     const angle = (i / 16) * Math.PI * 2 + aleatoire() * 0.3
-    const rayon = 23 + aleatoire() * 6
-    const hauteur = 7 + aleatoire() * 9
+    const rayon = 34 + aleatoire() * 8
+    const hauteur = 10 + aleatoire() * 12
     montagne(angle, rayon, hauteur)
   }
   function montagne(angle, rayon, hauteur) {
@@ -195,6 +195,7 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
   let tCourant = tStations[Math.max(0, Math.min(depuis ?? position, stations.length - 1))]
   const tCible = tStations[Math.max(0, Math.min(position, stations.length - 1))]
   placer(tCourant, 0)
+  const vitesse = (tCible - tCourant) / 3.5 // au plus 3,5 secondes de marche
 
   function placer(t, phase) {
     const pos = courbe.getPointAt(t)
@@ -284,7 +285,7 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
 
     // Marcel marche jusqu'à l'étape en cours.
     if (tCourant < tCible - 0.0005) {
-      tCourant = Math.min(tCible, tCourant + dt * 0.055)
+      tCourant = Math.min(tCible, tCourant + dt * Math.max(0.05, vitesse))
       marche += dt * 9
       placer(tCourant, marche)
       marcel.jambes(Math.sin(marche) * 0.6)

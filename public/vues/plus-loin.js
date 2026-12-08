@@ -4,12 +4,15 @@ const ID = 'plus-loin'
 
 // La carte du code : quel fichier fait quoi.
 const CARTE = [
+  ['public/jeu/niveaux.js', 'Les dix pannes et le boss : le ticket, la requête de départ, les indices et le juge de chaque niveau. Lire un juge, c’est lire du code.', 'moyen'],
   ['ateliers/', 'Les réglages de chaque atelier : consignes, documents, questions, outils, données du garage. C’est ici qu’on joue.', 'facile'],
   ['ateliers/config.js', 'Les modèles proposés et leurs prix, l’effort de réflexion par défaut.', 'facile'],
   ['donnees/', 'Les factures PDF (atelier 2) et les documents du garage (atelier 6).', 'facile'],
   ['exemples/', 'Deux petits programmes sans interface : un appel, et un agent complet en moins de 100 lignes.', 'moyen'],
   ['public/vues/', 'L’écran de chaque atelier et sa logique (ce qui est envoyé, ce qu’on fait de la réponse).', 'moyen'],
   ['public/js/api.js', 'Le seul endroit qui appelle l’API : il note chaque appel, compte les jetons et le prix.', 'moyen'],
+  ['public/jeu/', 'Le reste du jeu : la carte 3D, Marcel le mécano, les étoiles et les codes, l’éditeur de requête.', 'avancé'],
+  ['classement.js', 'Le tableau de la classe, à projeter : il reçoit les scores et les trie.', 'avancé'],
   ['serveur.js', 'Le petit serveur : il sert les pages et transmet vos appels à OpenAI, avec la clé.', 'avancé'],
 ]
 
@@ -76,6 +79,35 @@ const RECETTES = [
 ]`,
   },
   {
+    titre: 'Inventer une panne de plus',
+    fichier: 'public/jeu/niveaux.js',
+    etapes: [
+      'Tout en bas du fichier, juste avant le niveau du boss (« id: 11 »), collez ce bloc.',
+      'Enregistrez, rechargez la carte : une nouvelle étape apparaît sur la route, juste avant le garage.',
+      'Le juge reçoit la requête envoyée (corps), la réponse (r) et son texte (texte). Changez le défi, puis faites-le jouer à votre voisin.',
+    ],
+    code: `{
+  id: 12,
+  mot: 'DEVIS',
+  titre: 'Le devis',
+  lieu: 'L’atelier',
+  ticket: 'Un client veut un prix pour 4 pneus d’hiver. Le modèle doit répondre par un seul nombre, en francs, sans phrase.',
+  objectifs: ['La réponse est un seul nombre', 'Le modèle est gpt-6-luna'],
+  bonus: 'Moins de 40 jetons envoyés',
+  chemin: '/v1/responses',
+  depart: JSON.stringify({ model: 'gpt-6-luna', input: 'Combien coûtent 4 pneus d’hiver ?' }, null, 2),
+  juger: ({ corps, r, texte }) => ({
+    criteres: [
+      { texte: 'La réponse est un seul nombre', ok: /^\\s*\\d+([.,]\\d+)?\\s*$/.test(texte) },
+      { texte: 'Le modèle est gpt-6-luna', ok: corps.model === 'gpt-6-luna' },
+    ],
+    bonus: r.usage?.entree < 40,
+  }),
+  apprendre: 'Imposer une forme de réponse, c’est le début de l’automatisation.',
+  indices: ['Ajoutez une consigne (role system).', 'Dites-lui ce qu’il ne doit PAS écrire.', 'Regardez le niveau 6 : un format imposé.'],
+},`,
+  },
+  {
     titre: 'Essayer avec votre projet',
     fichier: 'ateliers/',
     etapes: [
@@ -98,7 +130,7 @@ export function rendre(racine) {
       ),
       guide({
         id: ID,
-        voir: 'Comment le labo est construit, où se trouve chaque réglage, et six recettes pour le modifier sans casser le reste.',
+        voir: 'Comment le labo est construit, où se trouve chaque réglage, et sept recettes pour le modifier sans casser le reste.',
         missions: [
           'Ouvrez l’éditeur de code (dans un Codespace, il est déjà là).',
           'Trouvez le fichier ateliers/1-discussion.js et lisez les commentaires en haut.',
@@ -178,7 +210,7 @@ export function rendre(racine) {
       ),
 
       // 3. Les recettes
-      h('h2', { style: { marginTop: '10px' } }, 'Six recettes'),
+      h('h2', { style: { marginTop: '10px' } }, 'Sept recettes'),
       h(
         'div',
         { class: 'grille2' },

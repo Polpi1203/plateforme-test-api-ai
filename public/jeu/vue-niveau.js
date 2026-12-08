@@ -48,7 +48,8 @@ export async function rendre(racine, { route }) {
     vider(zoneEtoiles, slots.map(([t, allume, perdu]) => h('div', { class: 'etoile-slot' + (allume ? ' allume' : '') + (perdu ? ' perdu' : '') }, h('span', { class: 'etoile' }, '★'), h('span', {}, perdu ? t + ' (perdue)' : t))))
   }
   function majChrono() {
-    zoneChrono.textContent = '⏱ ' + M.chrono(M.duree(M.fiche(id)))
+    const f = M.fiche(id)
+    zoneChrono.textContent = '⏱ ' + M.chrono(M.duree(f)) + (f.reussi ? ' · code ' + M.code(niveau) : '')
   }
   const minuterie = setInterval(majChrono, 1000)
   nettoyages.push(() => clearInterval(minuterie))
@@ -57,7 +58,7 @@ export async function rendre(racine, { route }) {
     'header',
     { class: 'jeu-tete' },
     h('a', { class: 'btn clair petit', href: '#/' }, '← La carte'),
-    h('div', { class: 'jeu-titre' }, h('p', { class: 'surtitre' }, niveau.boss ? 'Le boss' : `Panne ${niveau.id} sur 10 · ${niveau.lieu}`), h('h1', {}, niveau.titre)),
+    h('div', { class: 'jeu-titre' }, h('p', { class: 'surtitre' }, niveau.boss ? 'Le boss' : `Panne ${index + 1} sur ${NIVEAUX.filter((n) => !n.boss).length} · ${niveau.lieu}`), h('h1', {}, niveau.titre)),
     zoneEtoiles,
     zoneChrono,
   )

@@ -52,7 +52,7 @@ export function creerMecano({ id, contexte, surAide }) {
       h('button', { class: 'marcel-fermer', title: 'Fermer', onclick: fermer }, '×'),
       h('p', { class: 'marcel-nom' }, 'Marcel, le mécano'),
       typeof contenu === 'string' ? h('p', {}, contenu) : contenu,
-      actions.length && h('div', { class: 'marcel-actions' }, actions.map((a) => h('button', { class: 'btn petit ' + (a.classe || 'clair'), onclick: a.fn }, a.texte))),
+      actions.length > 0 && h('div', { class: 'marcel-actions' }, actions.map((a) => h('button', { class: 'btn petit ' + (a.classe || 'clair'), onclick: a.fn }, a.texte))),
     )
     if (duree) minuterie = setTimeout(fermer, duree)
   }

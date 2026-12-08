@@ -25,23 +25,62 @@
 .compteur-bloc b { font: 700 1.15rem var(--mono); }
 .compteur-bloc span:last-child { font-size: 11.5px; color: #b8afa5; }
 
-.carte-scene { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--trait); background: #cfe6f5; }
-.carte3d { position: relative; height: 560px; touch-action: none; }
+.carte-scene { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--trait); background: linear-gradient(#7fb8e6, #eef5f2); }
+.carte3d { position: relative; height: 640px; touch-action: none; user-select: none; }
 .carte3d canvas { display: block; cursor: grab; }
-.carte3d.plate { height: auto; padding: 30px; }
+.carte3d.plate { height: auto; padding: 30px; background: var(--papier); }
 .carte3d-etiquettes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.carte3d-etiquette {
-  position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap;
-  background: rgba(255, 253, 249, 0.94); border: 1px solid var(--trait-fort); border-radius: 999px;
-  padding: 3px 10px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+.carte3d-etiquettes > * { position: absolute; left: 0; top: 0; will-change: transform; }
+
+/* Les noms de la carte : lacs, reliefs, pays */
+.c3-geo { font-size: 13px; white-space: nowrap; letter-spacing: .04em; text-shadow: 0 0 3px rgba(255,255,255,.9), 0 0 8px rgba(255,255,255,.6); }
+.c3-geo.lac { color: #1f5d93; font-style: italic; font-weight: 600; text-shadow: 0 0 4px rgba(214,236,250,.9); }
+.c3-geo.lac.petit { font-size: 11px; }
+.c3-geo.relief { color: #6b5a47; text-transform: uppercase; letter-spacing: .5em; font-weight: 700; font-size: 14px; }
+.c3-geo.relief.petit { font-size: 11px; letter-spacing: .35em; }
+.c3-geo.pays { color: #7d8790; text-transform: uppercase; letter-spacing: .4em; font-size: 12px; font-weight: 600; }
+.c3-geo.depart { background: #1f1d1b; color: #fff; font-weight: 700; font-size: 11.5px; letter-spacing: .02em; padding: 3px 9px; border-radius: 999px; text-shadow: none; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.c3-ville { font-weight: 800; font-size: 12.5px; color: #1f1d1b; white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 10px rgba(255,255,255,.8); }
+
+/* Les épingles des étapes */
+.c3-pin {
+  pointer-events: auto; cursor: pointer; border: 2.5px solid #fff; border-radius: 999px; width: 30px; height: 30px; padding: 0;
+  display: grid; place-items: center; color: #fff; font: 800 13.5px var(--sans, system-ui); background: #9aa3ad;
+  box-shadow: 0 3px 10px rgba(0,0,0,.3);
 }
-.carte3d-etiquette b { color: var(--rouge); margin-right: 2px; }
-.carte3d-etiquette.fait b { color: var(--vert); }
-.carte3d-etiquette.ferme { opacity: .72; cursor: default; }
-.carte3d-etiquette.ouvert { background: var(--rouge); color: #fff; border-color: var(--rouge); font-weight: 700; }
-.carte3d-etiquette.ouvert b { color: #fff; }
-.carte3d-etiquette.boss { font-weight: 800; }
-.carte3d-etiquette .e, .puce-niveau .e { color: var(--or); letter-spacing: 1px; }
+.c3-pin.fait { background: #1f9a5a; }
+.c3-pin.ouvert { background: var(--rouge); width: 38px; height: 38px; font-size: 16px; box-shadow: 0 0 0 0 rgba(229,31,72,.6), 0 4px 14px rgba(0,0,0,.35); animation: c3-pouls 1.4s infinite; z-index: 3; }
+.c3-pin.ferme { cursor: default; opacity: .85; }
+.c3-pin.boss .n { font-size: 15px; }
+.c3-pin .e { position: absolute; top: 100%; margin-top: 2px; font-size: 10px; letter-spacing: 0; color: var(--or); text-shadow: 0 0 2px #000, 0 0 4px rgba(0,0,0,.6); white-space: nowrap; }
+.c3-pin .c3-info {
+  display: none; position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px;
+  background: #1f1d1b; color: #fff; border-radius: 10px; padding: 8px 11px; text-align: left; font-weight: 400; font-size: 12.5px; line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+}
+.c3-pin .c3-info small { display: block; color: #c9c0b6; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.c3-pin .c3-info b { display: block; font-size: 13.5px; }
+.c3-pin:hover { z-index: 5; }
+.c3-pin:hover .c3-info { display: block; }
+@keyframes c3-pouls { 0% { box-shadow: 0 0 0 0 rgba(229,31,72,.55), 0 4px 14px rgba(0,0,0,.35); } 70% { box-shadow: 0 0 0 14px rgba(229,31,72,0), 0 4px 14px rgba(0,0,0,.35); } 100% { box-shadow: 0 0 0 0 rgba(229,31,72,0), 0 4px 14px rgba(0,0,0,.35); } }
+
+/* La bulle de la prochaine étape */
+.c3-bulle {
+  pointer-events: auto; cursor: pointer; background: #fff; border-radius: 12px; padding: 7px 12px 8px; white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0,0,0,.22); border: 2px solid var(--rouge); z-index: 4;
+}
+.c3-bulle::after { content: ''; position: absolute; left: -8px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 12px; height: 12px; background: #fff; border-left: 2px solid var(--rouge); border-bottom: 2px solid var(--rouge); }
+.c3-bulle small { display: block; font-size: 11px; color: var(--rouge); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.c3-bulle b { font-size: 14px; }
+
+/* Les boutons de la carte */
+.carte3d-commandes { position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 6px; z-index: 6; }
+.carte3d-commandes button {
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(0,0,0,.12); background: rgba(255,253,249,.95); cursor: pointer;
+  font: 700 18px/1 system-ui; color: #1f1d1b; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.carte3d-commandes button:hover { background: #fff; color: var(--rouge); }
+.puce-niveau .e { color: var(--or); letter-spacing: 1px; }
 
 .carte-cartouche {
   position: absolute; left: 18px; top: 18px; width: min(360px, calc(100% - 36px));
@@ -50,7 +89,7 @@
 }
 .carte-cartouche h2 { font-size: 1.5rem; }
 .carte-cartouche .btn { align-self: flex-start; }
-@media (max-width: 760px) { .carte-cartouche { position: static; width: auto; border-radius: 0; } .carte3d { height: 420px; } }
+@media (max-width: 760px) { .carte-cartouche { position: static; width: auto; border-radius: 0; } .carte3d { height: 460px; } }
 
 .liste-niveaux { display: flex; flex-wrap: wrap; gap: 8px; }
 .puce-niveau { text-decoration: none; color: var(--encre); background: var(--blanc); border: 1px solid var(--trait); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; }
@@ -540,3 +579,6 @@ input.levier { accent-color: var(--rouge); width: 100%; height: 26px; }
 .console .outil-carte.danger.actif { border-color: var(--rouge); background: #2a1217; }
 .console .outil-carte b { color: #fff; }
 .console .outil-carte .petit { display: block; font-size: 11.5px; color: #9c938a; }
+.cartouche-panne { font-weight: 700; color: var(--rouge); font-size: 14px; }
+.puce-niveau .puce-titre { opacity: .75; }
+.puce-niveau.ouvert .puce-titre { opacity: .9; }

@@ -4,18 +4,18 @@
 // --- Les étapes de la tournée, dans l'ordre de la route --------------------------------------
 // lon / lat : la position de la ville, pour la carte 3D.
 export const ETAPES = {
-  depart: { ville: 'Lausanne', client: 'L’agence', lon: 6.633, lat: 46.522 },
+  depart: { ville: 'Lausanne', client: 'L’agence', lon: 6.633, lat: 46.525 },
   1: { ville: 'Bulle', client: 'Garage des Alpes SA', lon: 7.057, lat: 46.619, repere: 'garage' },
-  2: { ville: 'Gruyères', client: 'Auberge du Château', lon: 7.082, lat: 46.584, repere: 'chateau' },
-  3: { ville: 'Montreux', client: 'Cabinet dentaire Riviera', lon: 6.911, lat: 46.433, repere: 'chillon' },
-  4: { ville: 'Vevey', client: 'Chocolaterie Bonnet', lon: 6.843, lat: 46.462, repere: 'fourchette' },
-  5: { ville: 'Fribourg', client: 'Fiduciaire Rochat & Associés', lon: 7.161, lat: 46.806, repere: 'cathedrale' },
-  6: { ville: 'Fribourg', client: 'Fiduciaire Rochat & Associés', lon: 7.175, lat: 46.795, repere: 'pont' },
-  7: { ville: 'Auvernier (Neuchâtel)', client: 'Domaine des Trois Lacs', lon: 6.878, lat: 46.975, repere: 'vignes' },
-  8: { ville: 'Yverdon-les-Bains', client: 'Salon Caroline', lon: 6.641, lat: 46.778, repere: 'chateau' },
-  9: { ville: 'Yverdon-les-Bains', client: 'Salon Caroline', lon: 6.655, lat: 46.770, repere: 'thermes' },
-  10: { ville: 'Nyon', client: 'Régie du Léman', lon: 6.239, lat: 46.383, repere: 'chateau' },
-  11: { ville: 'Genève', client: 'Pédales & Cie', lon: 6.143, lat: 46.204, repere: 'jetdeau' },
+  2: { ville: 'Gruyères', client: 'Auberge du Château', lon: 7.082, lat: 46.587, repere: 'chateau' },
+  3: { ville: 'Montreux', client: 'Cabinet dentaire Riviera', lon: 6.913, lat: 46.44, repere: 'chillon' },
+  4: { ville: 'Vevey', client: 'Chocolaterie Bonnet', lon: 6.845, lat: 46.468, repere: 'fourchette' },
+  5: { ville: 'Fribourg', client: 'Fiduciaire Rochat & Associés', lon: 7.15, lat: 46.8, repere: 'cathedrale' },
+  6: { ville: 'Fribourg', client: 'Fiduciaire Rochat & Associés', lon: 7.18, lat: 46.8, repere: 'pont' },
+  7: { ville: 'Auvernier (Neuchâtel)', client: 'Domaine des Trois Lacs', lon: 6.878, lat: 46.978, repere: 'vignes' },
+  8: { ville: 'Yverdon-les-Bains', client: 'Salon Caroline', lon: 6.632, lat: 46.776, repere: 'chateau' },
+  9: { ville: 'Yverdon-les-Bains', client: 'Salon Caroline', lon: 6.662, lat: 46.772, repere: 'thermes' },
+  10: { ville: 'Nyon', client: 'Régie du Léman', lon: 6.235, lat: 46.392, repere: 'chateau' },
+  11: { ville: 'Genève', client: 'Pédales & Cie', lon: 6.138, lat: 46.205, repere: 'jetdeau' },
 }
 
 // --- Niveau 7 : la boîte du Domaine des Trois Lacs ------------------------------------------

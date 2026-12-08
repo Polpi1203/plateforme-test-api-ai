@@ -1,4 +1,4 @@
-// Marcel, le mécano : le petit bonhomme qui surgit quand ça bloque.
+// Marcel, le dépanneur de l'agence : le petit bonhomme qui surgit quand ça bloque.
 // Il explique les erreurs en mots simples, donne les indices,
 // et peut appeler une IA qui lit votre requête pour vous mettre sur la piste.
 
@@ -50,7 +50,7 @@ export function creerMecano({ id, contexte, surAide }) {
     vider(
       bulle,
       h('button', { class: 'marcel-fermer', title: 'Fermer', onclick: fermer }, '×'),
-      h('p', { class: 'marcel-nom' }, 'Marcel, le mécano'),
+      h('p', { class: 'marcel-nom' }, 'Marcel, le dépanneur'),
       typeof contenu === 'string' ? h('p', {}, contenu) : contenu,
       actions.length > 0 && h('div', { class: 'marcel-actions' }, actions.map((a) => h('button', { class: 'btn petit ' + (a.classe || 'clair'), onclick: a.fn }, a.texte))),
     )
@@ -95,7 +95,7 @@ export function creerMecano({ id, contexte, surAide }) {
           {
             role: 'system',
             content:
-              'Tu es Marcel, le mécano du Garage des Alpes, dans un jeu qui apprend l’API d’OpenAI (Responses API) à des adultes en formation, qui ne sont pas informaticiens. ' +
+              'Tu es Marcel, le dépanneur d’une agence qui installe de l’IA chez des PME romandes, dans un jeu qui apprend l’API d’OpenAI (Responses API) à des adultes en formation, qui ne sont pas informaticiens. ' +
               'On te montre la mission, la requête du joueur et ce que l’API a répondu. Donne UN seul indice, en trois phrases au plus, en vouvoyant, en français simple. ' +
               'Montre l’endroit précis (le champ, la ligne) et pourquoi. Ne réécris JAMAIS la requête complète, ne donne pas la solution toute faite.',
           },

@@ -1,0 +1,8 @@
+# La clé ne part JAMAIS sur GitHub
+.env
+.env.*
+!.env.exemple
+
+node_modules/
+.DS_Store
+Thumbs.db

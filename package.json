@@ -5,7 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node serveur.js"
+    "start": "node serveur.js",
+    "classement": "node classement.js"
   },
   "engines": {
     "node": ">=20"

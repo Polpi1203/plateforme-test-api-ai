@@ -141,8 +141,31 @@ function envoyerTexte(res, code, texte) {
   res.end(texte)
 }
 
+// --- 4. Envoyer son score au classement de la classe (facultatif) -----------------------
+async function classement(req, res) {
+  let brut = ''
+  for await (const m of req) {
+    brut += m
+    if (brut.length > 4000) return envoyerJson(res, 413, { ok: false })
+  }
+  try {
+    const { adresse, score } = JSON.parse(brut)
+    if (!/^https?:\/\/[^\s]+$/.test(adresse || '')) return envoyerJson(res, 400, { ok: false, erreur: 'Adresse invalide' })
+    const r = await fetch(adresse.replace(/\/+$/, '') + '/score', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(score),
+      signal: AbortSignal.timeout(6000),
+    })
+    envoyerJson(res, 200, r.ok ? await r.json() : { ok: false, statut: r.status })
+  } catch (e) {
+    envoyerJson(res, 200, { ok: false, erreur: e.message })
+  }
+}
+
 const serveur = http.createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/api/appel') return transmettre(req, res)
+  if (req.method === 'POST' && req.url === '/api/classement') return classement(req, res)
   if (req.method === 'GET' && req.url === '/api/etat') {
     return envoyerJson(res, 200, { cle_dans_env: Boolean(process.env.OPENAI_API_KEY), adresse_api: BASE_OPENAI })
   }

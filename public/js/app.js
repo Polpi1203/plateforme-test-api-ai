@@ -24,7 +24,15 @@ const compteur = h('span', { class: 'compteur' })
 const boutonCle = h('button', { class: 'bouton-cle', onclick: ouvrirCle }, h('span', { class: 'point' }), 'Clé API')
 const nav = h('nav')
 barre.append(h('div', { class: 'barre' }, h('a', { class: 'marque', href: '#/' }, 'Labo ', h('span', {}, 'API')), nav, compteur, boutonCle))
-for (const a of ATELIERS) nav.append(h('a', { href: `#/${a.route}`, 'data-route': a.route }, a.court))
+const SECTIONS = [
+  { route: '', court: 'Le jeu', actif: (r) => r === '' || r.startsWith('jeu/') },
+  { route: 'bac-a-sable', court: 'Bac à sable', actif: (r) => r === 'bac-a-sable' || /^[0-6]$/.test(r) },
+  { route: 'plus-loin', court: 'Aller plus loin', actif: (r) => r === 'plus-loin' },
+]
+const sousNav = h('span', { class: 'sous-nav' })
+for (const s of SECTIONS) nav.append(h('a', { href: `#/${s.route}`, 'data-section': s.route }, s.court))
+nav.append(sousNav)
+for (const a of ATELIERS.filter((a) => /^[0-6]$/.test(a.route))) sousNav.append(h('a', { href: `#/${a.route}`, 'data-route': a.route }, a.court))
 
 function majCompteur() {
   const t = lireTotaux()
@@ -74,16 +82,30 @@ function ouvrirCle() {
 export { ouvrirCle }
 
 // --- Le routeur : #/1, #/2… ----------------------------------------------------------
+let nettoyer = null
 async function afficher() {
   const route = location.hash.replace(/^#\/?/, '')
-  for (const a of nav.children) a.classList.toggle('actif', a.dataset.route === route)
+  for (const a of nav.querySelectorAll('[data-section]')) a.classList.toggle('actif', SECTIONS.find((s) => s.route === a.dataset.section).actif(route))
+  for (const a of sousNav.children) a.classList.toggle('actif', a.dataset.route === route)
+  sousNav.classList.toggle('visible', SECTIONS[1].actif(route))
+  document.body.classList.toggle('mode-jeu', SECTIONS[0].actif(route))
   const atelier = ATELIERS.find((a) => a.route === route)
+  try {
+    nettoyer?.()
+  } catch {}
+  nettoyer = null
   vider(contenu, h('div', { class: 'page' }, h('p', { class: 'discret' }, h('span', { class: 'chargement' }), ' Chargement…')))
   try {
-    const module = atelier ? await atelier.vue() : await import('../vues/accueil.js')
+    let module
+    let titre
+    if (atelier) [module, titre] = [await atelier.vue(), atelier.titre]
+    else if (route.startsWith('jeu/')) [module, titre] = [await import('../jeu/vue-niveau.js'), 'Le jeu']
+    else if (route === 'bac-a-sable') [module, titre] = [await import('../vues/accueil.js'), 'Bac à sable']
+    else [module, titre] = [await import('../jeu/vue-carte.js'), 'Le jeu']
     vider(contenu)
-    await module.rendre(contenu, { ouvrirCle })
-    document.title = `${atelier ? atelier.titre : 'Accueil'} · Labo API`
+    const n = await module.rendre(contenu, { ouvrirCle, route })
+    if (typeof n === 'function') nettoyer = n
+    document.title = `${titre} · Labo API`
     window.scrollTo(0, 0)
   } catch (e) {
     console.error(e)

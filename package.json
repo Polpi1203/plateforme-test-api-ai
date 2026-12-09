@@ -6,7 +6,12 @@
   "type": "module",
   "scripts": {
     "start": "node serveur.js",
-    "classement": "node classement.js"
+    "classement": "node classement.js",
+    "coffre": "node securite/coffre.js",
+    "pipeline": "node --disable-warning=ExperimentalWarning pipeline/pipeline.mjs",
+    "verifier": "node --disable-warning=ExperimentalWarning pipeline/verifier.mjs",
+    "arrivage": "node pipeline/arrivage.mjs",
+    "pipeline:vider": "node pipeline/vider.mjs"
   },
   "engines": {
     "node": ">=20"

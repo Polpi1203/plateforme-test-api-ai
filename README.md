@@ -90,6 +90,36 @@ Sept ateliers libres, sans juge ni étoiles, pour explorer à votre rythme (ongl
 
 ---
 
+## Le coffre · six ateliers pour sécuriser une API
+
+Une vraie petite API, celle (inventée) de la **Cave du Lavaux SA**, protégée de six façons. Pas besoin de clé OpenAI.
+
+```bash
+npm run coffre
+```
+
+Puis ouvrez le port **3001** (onglet **PORTS**, ligne **Le coffre**, icône du globe). Dans un deuxième terminal si le labo tourne déjà : bouton **+** du terminal.
+
+| | Atelier | Ce que vous essayez |
+|---|---|---|
+| 1 | **Le vieux logiciel** | Un mot de passe « codé » dans un en-tête : le retrouver en clair |
+| 2 | **Deux clés, deux droits** | Une clé qui lit, une qui écrit : 401, 403, 201 |
+| 3 | **Le billet de cinéma** | Un jeton qui expire (JWT), puis le falsifier |
+| 4 | **Doucement** | La limite d’appels : 429 et `Retry-After` |
+| 5 | **Le cachet de cire** | Un webhook signé (HMAC) : changé ou trop vieux, il est refusé |
+| 6 | **La clé du voiturier** | OAuth : un accès limité, sans mot de passe, qu’on peut retirer |
+
+La page a un guichet d’essai (pas besoin du terminal), une boîte à outils et le journal du coffre. Chaque étape se coche toute seule.
+
+## L’exercice final · la boîte de la comptable
+
+30 documents d’une menuiserie : trier avec l’API de décision, extraire les factures, les ranger dans une base de données, en suivant les règles de la comptable. Tout est dans [pipeline/MISSION.md](pipeline/MISSION.md).
+
+```bash
+npm run pipeline     # votre programme (pipeline/pipeline.mjs)
+npm run verifier     # la note sur 100 et les remarques de la comptable
+```
+
 ## GitHub en 5 minutes
 
 | Mot | Ce que c’est |

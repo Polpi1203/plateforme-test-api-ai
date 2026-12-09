@@ -7,3 +7,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 classement.json
+
+# Exercice final : la base, les coûts et l’arrivage restent chez vous
+pipeline/base.sqlite
+pipeline/couts.jsonl
+pipeline/documents/doc-3[1-8].*

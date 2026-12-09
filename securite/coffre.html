@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le coffre de la Cave du Lavaux</title>
+<style>
+:root{--cream:#FBF6F1;--beige:#F3EAE1;--dark:#221E1C;--grey:#6B6560;--red:#E31D52;--blue:#1F3BB3;--navy:#111B3D;--line:#E6DCD3;--ok:#2F9E5A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--dark);font-family:Arial,sans-serif;font-size:16px;line-height:1.45}
+header{padding:22px 32px 12px;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.eb{font-weight:700;color:var(--red);font-size:13px;letter-spacing:.03em}
+h1{font-family:Georgia,serif;font-weight:400;font-size:38px;line-height:1.1;margin-top:4px}
+h1 i{color:var(--red)}
+.score{margin-left:auto;font-weight:700;color:var(--grey)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:24px;padding:8px 32px 40px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+.at{background:#fff;border:2px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.at.fini{border-color:var(--ok)}
+.at summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.at summary::-webkit-details-marker{display:none}
+.num{font-family:Georgia,serif;font-style:italic;font-size:30px;color:var(--blue);width:30px}
+.at .t{font-weight:700;font-size:18px}.at .s{color:var(--grey);font-size:14px}
+.pastilles{margin-left:auto;display:flex;gap:5px}.pastilles span{width:13px;height:13px;border-radius:7px;background:var(--line)}.pastilles span.ok{background:var(--ok)}
+.corps{padding:0 20px 18px 64px}
+.corps p+p,.corps ol,.corps .boite{margin-top:10px}
+.boite{background:var(--beige);border-radius:10px;padding:12px 14px}
+.etapes{list-style:none;padding:0}.etapes li{padding:4px 0 4px 28px;position:relative}
+.etapes li::before{content:'';position:absolute;left:4px;top:8px;width:13px;height:13px;border-radius:4px;border:2px solid var(--line)}
+.etapes li.ok::before{background:var(--ok);border-color:var(--ok)}
+.etapes li.ok{color:var(--grey)}
+code,.mono{font-family:Menlo,Consolas,monospace;font-size:13.5px}
+code{background:var(--beige);padding:1px 5px;border-radius:4px}
+.cle{display:inline-block;background:var(--navy);color:#FFD7A8;padding:3px 9px;border-radius:6px;font-family:Menlo,Consolas,monospace;font-size:13.5px;user-select:all}
+.retenir{border-left:4px solid var(--red);padding-left:12px;font-style:italic}
+details.indice{margin-top:10px}details.indice summary{color:var(--blue);cursor:pointer;font-weight:700;font-size:14px}
+.cote{position:sticky;top:12px;display:flex;flex-direction:column;gap:14px}
+.panneau{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px}
+.panneau h2{font-size:13px;color:#A3B4EC;letter-spacing:.04em;margin-bottom:10px}
+.panneau select,.panneau input,.panneau textarea{width:100%;background:#0B1230;color:#fff;border:1px solid #2A3560;border-radius:6px;padding:7px 9px;font-family:Menlo,Consolas,monospace;font-size:13px}
+.panneau textarea{resize:vertical}
+.rang{display:flex;gap:8px}.rang>*{flex:none}.rang>.f{flex:1}
+.panneau label{display:block;font-size:12px;color:#A3B4EC;margin:8px 0 4px}
+button{font-family:inherit;font-weight:700;font-size:14px;border-radius:30px;padding:8px 16px;border:2px solid var(--line);background:#fff;color:var(--dark);cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+.rep{margin-top:10px;background:#0B1230;border-radius:8px;padding:10px;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.code{font-weight:700;font-size:20px}.c2{color:#8EDCA9}.c4{color:#FF9BB3}.c5{color:#FFD7A8}
+.blanc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.blanc h2{font-size:13px;color:var(--red);letter-spacing:.04em;margin-bottom:8px}
+.journal{max-height:220px;overflow:auto;font-size:13px}.journal div{display:flex;gap:8px;border-top:1px solid var(--line);padding:3px 0}
+.journal b{width:34px}.journal .q{color:var(--grey);margin-left:auto;text-align:right}
+.outils textarea,.outils input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:Menlo,Consolas,monospace;font-size:12.5px}
+.outils label{display:block;font-size:12px;color:var(--grey);margin:6px 0 3px}
+.petit{font-size:13px;color:var(--grey)}
+</style></head><body>
+<header><div><p class="eb">SOUS LE CAPOT · SÉCURISER UNE API · LE COFFRE</p><h1>Le coffre de la <i>Cave du Lavaux</i></h1></div>
+<p class="score" id="score"></p><button onclick="recommencer()">Recommencer</button></header>
+<main>
+<section id="ateliers"></section>
+<aside class="cote">
+  <div class="panneau">
+    <h2>LE GUICHET D’ESSAI · VOTRE REQUÊTE</h2>
+    <div class="rang"><select id="m" style="width:105px"><option>GET</option><option>POST</option><option>DELETE</option></select><input id="u" class="f" value="/stock"></div>
+    <label>En-têtes (un par ligne : Nom: valeur)</label><textarea id="h" rows="3" placeholder="Authorization: Bearer …"></textarea>
+    <label>Corps (JSON)</label><textarea id="b" rows="4" placeholder='{"client": "…"}'></textarea>
+    <div class="rang" style="margin-top:10px"><button class="go" onclick="envoyer()">Envoyer</button><button onclick="copierCurl()" id="bc">Copier en curl</button></div>
+    <div class="rep mono" id="r">La réponse s’affiche ici.</div>
+  </div>
+  <div class="blanc"><h2>LE JOURNAL DU COFFRE · QUI A APPELÉ QUOI</h2><div class="journal mono" id="j"></div></div>
+  <div class="blanc outils"><h2>LA BOÎTE À OUTILS</h2>
+    <label>Décoder du Base64 (atelier 1)</label><div class="rang"><input id="o64" class="f" placeholder="Y2F2ZT…"><button onclick="d64()">Décoder</button></div><p id="o64r" class="mono petit"></p>
+    <label>Lire un JWT (atelier 3) : collez le jeton, changez le contenu, recollez</label><textarea id="ojwt" rows="2" placeholder="eyJ…"></textarea>
+    <div class="rang" style="margin-top:4px"><button onclick="lireJwt()">Lire</button><button onclick="refaireJwt()">Refaire le jeton avec ce contenu</button></div>
+    <textarea id="ojwtc" rows="2" style="margin-top:4px" placeholder="Le contenu apparaît ici, modifiable"></textarea>
+    <label>Signer un message (atelier 5)</label><input id="osec" placeholder="le secret partagé"><textarea id="omsg" rows="2" style="margin-top:4px" placeholder='le corps exact du message'></textarea>
+    <div class="rang" style="margin-top:4px"><button onclick="signer(0)">Signer maintenant</button><button onclick="signer(600)">Signer il y a 10 min</button></div><p id="osig" class="mono petit" style="word-break:break-all"></p>
+  </div>
+</aside>
+</main>
+<script>
+const A = [
+ {n:1, t:'Le vieux logiciel', s:'Identifiant + mot de passe (Basic)', html:`
+  <p>Le logiciel de stock de la cave est ancien : il ne connaît qu’un identifiant et un mot de passe, envoyés à chaque appel. Un collègue a collé ceci dans une discussion d’équipe, « pour dépanner » :</p>
+  <p><span class="cle">Authorization: Basic Y2F2ZTpDaGFzc2VsYXMyMDI2</span></p>
+  <ol class="etapes"><li data-e="lu">Lisez le stock : <code>GET /stock</code>, avec cet en-tête. (Essayez d’abord sans : que répond le coffre ?)</li>
+  <li data-e="trouve">Le texte a l’air codé. Retrouvez le mot de passe en clair, et écrivez-le ici : <input id="mdp" style="width:150px"> <button onclick="repondre()">Vérifier</button></li></ol>
+  <p class="retenir">Le Base64 n’est pas un chiffrement : c’est une réécriture. Qui voit l’en-tête a le mot de passe, et tout le compte.</p>`},
+ {n:2, t:'Deux clés, deux droits', s:'Clé API et droits limités', html:`
+  <p>La cave donne deux clés. La première ne fait que lire : <span class="cle">cave_lec_4Fq9TzR2mW</span>. La seconde peut aussi écrire : <span class="cle">cave_ecr_8Hn3XvK6pL</span>.</p>
+  <ol class="etapes"><li data-e="lecture">Lisez les commandes avec la clé de lecture : <code>GET /commandes</code>, en-tête <code>Authorization: Bearer …</code></li>
+  <li data-e="refuse">Avec la même clé, créez une commande : <code>POST /commandes</code>, corps <code>{"client":"Café de la Gare, Lutry","vin":"Chasselas Epesses 2025","bouteilles":12}</code>. Quel code ?</li>
+  <li data-e="ecrit">Recommencez avec la clé d’écriture.</li></ol>
+  <p class="retenir">401 : qui êtes-vous ? 403 : on sait qui vous êtes, vous n’avez pas le droit. Une clé par usage, avec le moins de droits possible.</p>`},
+ {n:3, t:'Le billet de cinéma', s:'Jeton qui expire (JWT)', html:`
+  <p>Léa se connecte une fois avec son mot de passe, et reçoit un jeton valable <b>90 secondes</b>.</p>
+  <ol class="etapes"><li data-e="jeton">Connectez-vous : <code>POST /connexion</code>, corps <code>{"identifiant":"lea","mot_de_passe":"Lavaux"}</code>. Puis lisez <code>GET /commandes</code> avec <code>Authorization: Bearer &lt;le jeton&gt;</code>.</li>
+  <li data-e="expire">Attendez 90 secondes, et relisez avec le même jeton.</li>
+  <li data-e="falsifie">Reconnectez-vous. Lisez le jeton dans la boîte à outils : Léa a le rôle « lecture ». Changez-le en « admin », refaites le jeton, et essayez de supprimer : <code>DELETE /commandes/12</code>.</li></ol>
+  <p class="retenir">Le contenu d’un JWT se lit sans clé : jamais de secret dedans. Mais il est signé : un seul caractère changé, et le coffre le voit.</p>`},
+ {n:4, t:'Doucement', s:'La limite d’appels (429)', html:`
+  <p>La météo des vendanges est gratuite, mais limitée : <b>5 appels par 10 secondes</b>. Il faut une clé de l’atelier 2.</p>
+  <ol class="etapes"><li data-e="bloque">Appelez <code>GET /meteo</code> plusieurs fois très vite, jusqu’au refus. Lisez l’en-tête <code>Retry-After</code> de la réponse.</li>
+  <li data-e="patient">Attendez le temps indiqué, puis rappelez : ça repasse.</li></ol>
+  <details class="indice"><summary>Pour aller plus loin</summary><p class="petit">Demandez à Claude ou ChatGPT un petit script qui appelle 20 fois /meteo et attend quand il reçoit un 429. Lancez-le dans le terminal (copiez une requête avec « Copier en curl » pour lui montrer l’adresse).</p></details>
+  <p class="retenir">Un voleur de clé ne vide pas tout en une nuit. Et un bon programme attend au lieu d’insister.</p>`},
+ {n:5, t:'Le cachet de cire', s:'Le webhook signé (HMAC)', html:`
+  <p>Vous êtes le transporteur. Quand un colis est livré, vous prévenez la cave : <code>POST /webhook/livraison</code>. La cave et vous partagez un secret : <span class="cle">whsec_lavaux_Q7r2Kp9Xm4</span>. Il ne voyage jamais : seule la signature part, dans l’en-tête <code>X-Signature</code>.</p>
+  <ol class="etapes"><li data-e="refuse">Envoyez <code>{"commande":13,"etat":"livrée"}</code> sans signature. Puis signez-le (boîte à outils), mais changez le 13 en 12 avant d’envoyer.</li>
+  <li data-e="accepte">Signez le message exact, et envoyez-le avec l’en-tête <code>X-Signature: t=…,v1=…</code>.</li></ol>
+  <details class="indice"><summary>Et le message « signé il y a 10 minutes » ?</summary><p class="petit">Essayez-le : la signature est juste, et pourtant le coffre refuse. Pourquoi est-ce important ?</p></details>
+  <p class="retenir">Le secret ne voyage jamais. Un message changé ou trop vieux est refusé.</p>`},
+ {n:6, t:'La clé du voiturier', s:'OAuth 2, accès délégué', html:`
+  <p>L’application « Étiquettes express » veut lire les commandes de Léa pour imprimer les étiquettes. Léa ne lui donnera jamais son mot de passe.</p>
+  <ol class="etapes"><li data-e="jeton">Ouvrez <a href="/oauth/autoriser?portee=lecture" target="_blank">la page d’autorisation</a>, acceptez, recopiez le code. Échangez-le : <code>POST /oauth/jeton</code>, corps <code>{"code":"…"}</code>. Lisez <code>GET /commandes</code> avec le jeton reçu.</li>
+  <li data-e="portee">Avec ce jeton, créez une commande (<code>POST /commandes</code>).</li>
+  <li data-e="revoque">Léa change d’avis : <code>POST /oauth/revoquer</code>. Relisez les commandes avec le jeton.</li></ol>
+  <p class="retenir">L’application reçoit un accès limité à ce que Léa a accepté, et Léa peut le retirer à tout moment.</p>`},
+]
+let ETAT = {fait:{}, journal:[], etapes:{}}
+const box = document.getElementById('ateliers')
+box.innerHTML = A.map(a => `<details class="at" id="at${a.n}" ${a.n===1?'open':''}><summary><span class="num">${a.n}</span><span><span class="t">${a.t}</span><br><span class="s">${a.s}</span></span><span class="pastilles" id="p${a.n}"></span></summary><div class="corps">${a.html}</div></details>`).join('')
+function dessiner(){
+  let total=0, faits=0
+  for (const a of A){
+    const et = ETAT.etapes[a.n]||[], f = ETAT.fait[a.n]||{}
+    total += et.length; faits += et.filter(e=>f[e]).length
+    document.getElementById('p'+a.n).innerHTML = et.map(e=>`<span class="${f[e]?'ok':''}"></span>`).join('')
+    document.querySelectorAll(`#at${a.n} .etapes li`).forEach(li=>li.classList.toggle('ok', !!f[li.dataset.e]))
+    document.getElementById('at'+a.n).classList.toggle('fini', et.length>0 && et.every(e=>f[e]))
+  }
+  document.getElementById('score').textContent = `${faits} étapes sur ${total}`
+  document.getElementById('j').innerHTML = ETAT.journal.map(l=>`<div><span>${l.heure}</span><b class="${'c'+String(l.code)[0]}">${l.code}</b><span>${l.methode} ${esc(l.chemin)}</span><span class="q">${esc(l.qui||'')}</span></div>`).join('') || '<p class="petit">Aucun appel pour l’instant.</p>'
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+async function charger(){ try{ ETAT = await (await fetch('/etat')).json(); dessiner() }catch{} }
+setInterval(charger, 1500); charger()
+async function recommencer(){ await fetch('/recommencer',{method:'POST'}); charger() }
+async function repondre(){ const r = await (await fetch('/reponse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({atelier:1,valeur:document.getElementById('mdp').value.trim()})})).json(); if(!r.juste) alerte('Pas encore : décodez le texte après « Basic ».'); charger() }
+function alerte(t){ const r=document.getElementById('r'); r.textContent=t }
+function entetes(){ const h={}; for(const l of document.getElementById('h').value.split('\n')){ const i=l.indexOf(':'); if(i>0) h[l.slice(0,i).trim()]=l.slice(i+1).trim() } return h }
+async function envoyer(){
+  const m=document.getElementById('m').value, u=document.getElementById('u').value.trim(), b=document.getElementById('b').value.trim(), h=entetes()
+  if (b && m!=='GET' && !Object.keys(h).some(k=>k.toLowerCase()==='content-type')) h['Content-Type']='application/json'
+  const r=document.getElementById('r'); r.textContent='…'
+  try{
+    const rep = await fetch(u.startsWith('/')?u:'/'+u, {method:m, headers:h, body: m==='GET'?undefined:(b||undefined)})
+    const txt = await rep.text(); const ra = rep.headers.get('Retry-After')
+    r.innerHTML = `<span class="code c${String(rep.status)[0]}">${rep.status}</span>${ra?`  <span class="c5">Retry-After: ${esc(ra)}</span>`:''}\n${esc(txt)}`
+  }catch(e){ r.textContent='Le coffre ne répond pas : '+e.message }
+  charger()
+}
+function copierCurl(){
+  const m=document.getElementById('m').value, u=document.getElementById('u').value.trim(), b=document.getElementById('b').value.trim(), h=entetes()
+  let c=`curl -i -X ${m} "http://localhost:${location.port||80}${u.startsWith('/')?u:'/'+u}"`
+  for (const [k,v] of Object.entries(h)) c+=` -H '${k}: ${v.replace(/'/g,"'\\''")}'`
+  if (b && m!=='GET') c+=` -H 'Content-Type: application/json' -d '${b.replace(/'/g,"'\\''")}'`
+  navigator.clipboard.writeText(c).then(()=>{const x=document.getElementById('bc'); x.textContent='Copié'; setTimeout(()=>x.textContent='Copier en curl',1500)})
+}
+function d64(){ try{ document.getElementById('o64r').textContent = '→ ' + new TextDecoder().decode(Uint8Array.from(atob(document.getElementById('o64').value.trim().replace(/^Authorization:\s*Basic\s*/i,'').replace(/^Basic\s*/i,'')),c=>c.charCodeAt(0))) }catch{ document.getElementById('o64r').textContent='Ce n’est pas du Base64 valide.' } }
+const b64u = { dec: s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))), enc: s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') }
+function lireJwt(){ const p=document.getElementById('ojwt').value.trim().split('.'); if(p.length!==3) return document.getElementById('ojwtc').value='Il faut trois morceaux séparés par des points.'; try{ document.getElementById('ojwtc').value = b64u.dec(p[1]) }catch{ document.getElementById('ojwtc').value='Contenu illisible.' } }
+function refaireJwt(){ const p=document.getElementById('ojwt').value.trim().split('.'); if(p.length!==3) return; p[1]=b64u.enc(document.getElementById('ojwtc').value.trim()); document.getElementById('ojwt').value=p.join('.') }
+async function signer(recul){
+  const sec=document.getElementById('osec').value.trim(), msg=document.getElementById('omsg').value
+  if(!sec||!msg) return document.getElementById('osig').textContent='Il faut le secret et le message.'
+  const t=Math.floor(Date.now()/1000)-recul
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(sec),{name:'HMAC',hash:'SHA-256'},false,['sign'])
+  const s=[...new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(t+'.'+msg)))].map(x=>x.toString(16).padStart(2,'0')).join('')
+  document.getElementById('osig').textContent=`X-Signature: t=${t},v1=${s}`
+}
+</script></body></html>

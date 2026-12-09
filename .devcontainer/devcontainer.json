@@ -1,17 +1,26 @@
 {
   "name": "Labo API",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
-  "forwardPorts": [3000],
+  "forwardPorts": [
+    3000,
+    3001
+  ],
   "portsAttributes": {
     "3000": {
       "label": "Labo",
       "onAutoForward": "openBrowser"
+    },
+    "3001": {
+      "label": "Le coffre",
+      "onAutoForward": "notify"
     }
   },
   "postAttachCommand": "npm start",
   "customizations": {
     "codespaces": {
-      "openFiles": ["README.md"]
+      "openFiles": [
+        "README.md"
+      ]
     },
     "vscode": {
       "settings": {

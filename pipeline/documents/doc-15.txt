@@ -1,0 +1,14 @@
+De : Transports Dousse Sàrl <compta@dousse-transports.example>
+À : comptabilite@menuiserie-rochat.example
+Objet : Facture TD-1129
+
+Bonjour,
+Veuillez trouver ci-dessous notre facture pour les transports de novembre.
+
+  Facture n° TD-1129 du 29.11.2026
+  4 livraisons Riaz–Bulle et 1 enlèvement Mézières     CHF 499.54
+  TVA 8,1 %                                             CHF  40.46
+  Total                                                 CHF 540.00
+
+Payable à 30 jours (29.12.2026) sur CH11 0076 8300 5566 7788 9.
+Meilleures salutations, Transports Dousse Sàrl

@@ -1,0 +1,304 @@
+{
+ "doc-01": {
+  "t": "f86d268f13a369dc1b4de4fb",
+  "lot": 1,
+  "c": {
+   "fournisseur": "360051d2d33d505b5c3bf414",
+   "numero": "3e9b6dc2a119d3c158c92159",
+   "date": "140afa92304e2a6c3051b2ec",
+   "echeance": "b1402fbbcca46e1b727d143b",
+   "montant_ttc": "402a102b743ffdc1d4ab2115",
+   "devise": "39b46599e558a47cb3d6eab1",
+   "iban": "18dd2ed60b64930128502f3e"
+  }
+ },
+ "doc-02": {
+  "t": "df8726c8c2b33bb9e2bc9340",
+  "lot": 1
+ },
+ "doc-03": {
+  "t": "7d1bcf5b7141f1afc0f8c087",
+  "lot": 1
+ },
+ "doc-04": {
+  "t": "e63dd705b18c74e77bc7d57d",
+  "lot": 1,
+  "c": {
+   "fournisseur": "af9df469b1b5197af4dca436",
+   "numero": "9e389e4300240ad69ac138bc",
+   "date": "334e336f6866ed914c063bda",
+   "echeance": "99244c2b57bf24b409a459de",
+   "montant_ttc": "fb4ae2bc72c949bf8e7bd46c",
+   "devise": "39b6a9bd7894dd9ab763a315",
+   "iban": "87e4518cbb1e45ab91ee8dd1"
+  }
+ },
+ "doc-05": {
+  "t": "950149736b67d33a6b4bc1db",
+  "lot": 1
+ },
+ "doc-06": {
+  "t": "9cdc5db0098183477452668f",
+  "lot": 1,
+  "c": {
+   "fournisseur": "b9ae6f8615d5fc47d056deda",
+   "numero": "baf1d6666a628056848534ce",
+   "date": "92966380e8b8ef770f9a595c",
+   "echeance": "777668d25d345088b5188003",
+   "montant_ttc": "d558b150784cf1df2dfd82d1",
+   "devise": "fdc95592e0d9ad39c6b56b8f",
+   "iban": "c505909feb76128c2a96dd30"
+  }
+ },
+ "doc-07": {
+  "t": "228a22fbc0d4e9189732d52f",
+  "lot": 1
+ },
+ "doc-08": {
+  "t": "eb7896556f80731f5c5f90d5",
+  "lot": 1
+ },
+ "doc-09": {
+  "t": "f894609511497a6185e6ee75",
+  "lot": 1,
+  "c": {
+   "fournisseur": "a285c03f5ef84d0acd5084ac",
+   "numero": "cc3a8d5d8487675a4f5b4a2e",
+   "date": "fd14a7258aea5a008fce7e96",
+   "echeance": "55d6520afd402e47c6ef8c20",
+   "montant_ttc": "49782ce79156d3f30b8a59e4",
+   "devise": "4f91dcc392e70a246c0fe428",
+   "iban": "e65a2e403a791d5d6f724dcd"
+  }
+ },
+ "doc-10": {
+  "t": "81b5a720b8836a10215e4817",
+  "lot": 1
+ },
+ "doc-11": {
+  "t": "ced084b1906464a4269e2cda",
+  "lot": 1,
+  "c": {
+   "fournisseur": "bef135a597edfadcdb4b1cac",
+   "numero": "800c01e0ffb54aba09e3e595",
+   "date": "f4b2f7e107a0d7f1508100f3",
+   "echeance": "7231238bcc8845e96d85bc1b",
+   "montant_ttc": "0f0e2ef5d2dbe358c492de4d",
+   "devise": "7179b7e3eb90a72d6470d3ef",
+   "iban": "51060980db57f88cfbd34337"
+  }
+ },
+ "doc-12": {
+  "t": "d3f1ac2102e7b9031dca6b21",
+  "lot": 1,
+  "r": "118110b443cfed3666782725"
+ },
+ "doc-13": {
+  "t": "49c922c1340a033e9a0d695b",
+  "lot": 1,
+  "c": {
+   "fournisseur": "4a0e59e9d2433eb40a3dae97",
+   "numero": "3af3cf39650103084563d984",
+   "date": "254367e1a18f3c33d4981fb7",
+   "echeance": "c3791a7b67221ce91e3a376d",
+   "montant_ttc": "49fa5e034d3ab2d829e885a3",
+   "devise": "4c4ed16b4eece9896dd40ce0",
+   "iban": "1893d68478613e6cbb16bd45"
+  }
+ },
+ "doc-14": {
+  "t": "57722f04407d73d42c354fe1",
+  "lot": 1
+ },
+ "doc-15": {
+  "t": "de93b39f15314f264617e2d1",
+  "lot": 1,
+  "c": {
+   "fournisseur": "53eba69da20677f2535bd563",
+   "numero": "71818725ef38e1a78c04d36f",
+   "date": "a40700bce40247e8ec25653a",
+   "echeance": "6fe29f6833365af29094f78c",
+   "montant_ttc": "f91462ba481e471bc7fdc7f0",
+   "devise": "525db4639d18b3eaf7a55cd3",
+   "iban": "93b94b43c208be67f9347942"
+  }
+ },
+ "doc-16": {
+  "t": "093243b7b5eafede70bcee1f",
+  "lot": 1,
+  "r": "07c9e292c782205be3e171d4"
+ },
+ "doc-17": {
+  "t": "32c1a771e2224d43ca02716b",
+  "lot": 1
+ },
+ "doc-18": {
+  "t": "fc2a72905b4b68b600427619",
+  "lot": 1,
+  "c": {
+   "fournisseur": "34b83e51a7ea3bef3f06d098",
+   "numero": "e2f86176ce7b0433593519ec",
+   "date": "e36d2c9fee8c15b51b08e554",
+   "echeance": "6d2ad1d642dedd479302b420",
+   "montant_ttc": "4c8f276b9ad56c8ef7edffb2",
+   "devise": "98a4a6736f66cb8af4e5ea23",
+   "iban": "c41a16e5c934c23b53ecb69d"
+  }
+ },
+ "doc-19": {
+  "t": "93cb4bb57a4c86f33ad830d2",
+  "lot": 1,
+  "r": "aef135af18c889d213c24009"
+ },
+ "doc-20": {
+  "t": "f4fec5802ead5e7562736b43",
+  "lot": 1,
+  "c": {
+   "fournisseur": "17de2d38310ca51583ac113c",
+   "numero": "a16e267fef5f4284592a1bd5",
+   "date": "61ef45637449ee72fdd8ddeb",
+   "echeance": "39ba855f3e8054ef41138c07",
+   "montant_ttc": "71d9463576c5148554210bdd",
+   "devise": "fe077cd88eaa178ce9c30967",
+   "iban": "8552b01fe18c18df93882b9f"
+  }
+ },
+ "doc-21": {
+  "t": "68af3973493c750e70cba798",
+  "lot": 1
+ },
+ "doc-22": {
+  "t": "faad45b5fba65c1778c70cb1",
+  "lot": 1
+ },
+ "doc-23": {
+  "t": "208481d7f3e84151377baeab",
+  "lot": 1,
+  "c": {
+   "fournisseur": "ef4fda6f14f80ff89b49db26",
+   "numero": "89a54720f3d925b8806aef9f",
+   "date": "043ef6d0043c2a0a138ec3b3",
+   "echeance": "509037694d13441a5e28066a",
+   "montant_ttc": "9594c784c306f48abcdd2afa",
+   "devise": "35048d0e75159fe465f82ee0",
+   "iban": "e70b4a0833663b7cfc503d5f"
+  }
+ },
+ "doc-24": {
+  "t": "abcdff56787f7860cc522a98",
+  "lot": 1,
+  "r": "68608b2ab00924ee2dc76287"
+ },
+ "doc-25": {
+  "t": "7c3db2c06bf3d60aa42fcb52",
+  "lot": 1
+ },
+ "doc-26": {
+  "t": "7fc88151235e8544ed390cd2",
+  "lot": 1,
+  "c": {
+   "fournisseur": "968d26f580e243b628cd369c",
+   "numero": "0b7b3a895e47a842fae5bebb",
+   "date": "c8f53735e71778ad7a67f3bb",
+   "echeance": "819a9dcb09fc473ef8fd5b8c",
+   "montant_ttc": "d898fb16cf9d1b4c86271106",
+   "devise": "5516e093ec38cd7cab7447cc",
+   "iban": "b7a37dce12e7881cf01c3f74"
+  }
+ },
+ "doc-27": {
+  "t": "b53d8291280b5ac201eefbe2",
+  "lot": 1
+ },
+ "doc-28": {
+  "t": "b562c9292ca26e641868b047",
+  "lot": 1
+ },
+ "doc-29": {
+  "t": "ca1f0cc6d6c75b845467736f",
+  "lot": 1,
+  "c": {
+   "fournisseur": "4daa8efb10de97892ea05b5c",
+   "numero": "f047059a73a44dc944db75d8",
+   "date": "e531285f5e2ec71ca3b9bee5",
+   "echeance": "40561789c5d08d6a3b66962e",
+   "montant_ttc": "7d938c063480fd9cdcc6c6f7",
+   "devise": "d4bce3779c80e6627bea9dd6",
+   "iban": "b5299a32cc1ba6a358606df6"
+  }
+ },
+ "doc-30": {
+  "t": "2485e05416acb8de5e1be53a",
+  "lot": 1
+ },
+ "doc-31": {
+  "t": "d06336185ab7d2c46663ccf6",
+  "lot": 2,
+  "r": "8cd82129d39ef51a8d8ca2e0"
+ },
+ "doc-32": {
+  "t": "bfbff3f3f727306746c90b4e",
+  "lot": 2
+ },
+ "doc-33": {
+  "t": "2a4c296ca1c82721d1650f4a",
+  "lot": 2,
+  "c": {
+   "fournisseur": "14305c3f93331a828b6dd4af",
+   "numero": "e33457d63e21542092f1fb42",
+   "date": "6d7ac48686ff8050a6d510a8",
+   "echeance": "e96d94836c4fad61b97be6f9",
+   "montant_ttc": "5fee7e35a2fe61a8e9021766",
+   "devise": "b79c83021c92972a8e1a1fa8",
+   "iban": "90664c6606d1b502ab24d478"
+  }
+ },
+ "doc-34": {
+  "t": "cba28d30cbf429abe60f2723",
+  "lot": 2,
+  "c": {
+   "fournisseur": "c34913a857e67e92edab42ff",
+   "numero": "052e98cc6ac971895e931608",
+   "date": "189d2b40d927f7003e80a5e8",
+   "echeance": "a835d20da94fb986b37164a7",
+   "montant_ttc": "e464026a930eaf4765909931",
+   "devise": "87c42040ce3f17644ffbbb43",
+   "iban": "d310be06501606999bb9a37a"
+  }
+ },
+ "doc-35": {
+  "t": "d8a2625d07732dccee5df88d",
+  "lot": 2,
+  "c": {
+   "fournisseur": "d3c758d406e98ef41077a78e",
+   "numero": "2fe6b775ea46ec5e297df445",
+   "date": "efcbd285961d010dfe85f3bc",
+   "echeance": "b5ff1fe1a42955ea6bb93b82",
+   "montant_ttc": "48b42d441e7458ebc21c327a",
+   "devise": "59839fe1f2bc85b9e9caf399",
+   "iban": "4c5f1d3b1b9e6d4025ab15e9"
+  }
+ },
+ "doc-36": {
+  "t": "26f2a5876f2eddbed409dd5f",
+  "lot": 2,
+  "r": "2d585f2b845b7b3724a4090f"
+ },
+ "doc-37": {
+  "t": "b0083f4bf31119742bc3377a",
+  "lot": 2
+ },
+ "doc-38": {
+  "t": "5ce8ec8040760135f31450bf",
+  "lot": 2,
+  "c": {
+   "fournisseur": "0d36380a58b6e6ca9b57d57a",
+   "numero": "b6ec1fa5c980de003d704237",
+   "date": "362b28b72fdd37d93972d87b",
+   "echeance": "8cdb2adbb5ab0970cfedfe84",
+   "montant_ttc": "8dca0f354261e33681c35ec5",
+   "devise": "e0e50c50798864c250c649bb",
+   "iban": "f2b27ac28daed3f69db7f2ea"
+  }
+ }
+}

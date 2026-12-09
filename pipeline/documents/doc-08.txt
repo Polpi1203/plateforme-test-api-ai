@@ -1,0 +1,8 @@
+De : Télécom Gruyère SA <service@telecom-gruyere.example>
+Objet : Votre facture de novembre est disponible
+
+Bonjour,
+Votre facture de novembre 2026 est disponible dans votre espace client.
+Montant : CHF 189.90 · échéance : 21.12.2026
+Pour la consulter et la payer, connectez-vous sur votre espace client.
+Ceci est un message automatique, merci de ne pas y répondre.

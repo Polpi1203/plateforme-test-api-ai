@@ -1,0 +1,62 @@
+[
+  {
+    "nom": "Bois du Jorat SA",
+    "adresse": "Route du Jorat 41, 1083 Mézières",
+    "iban": "CH12 0076 8300 1234 5678 9"
+  },
+  {
+    "nom": "Quincaillerie Pasquier Sàrl",
+    "adresse": "Rue de Gruyères 8, 1630 Bulle",
+    "iban": "CH34 0076 8250 9876 5432 1"
+  },
+  {
+    "nom": "Vernis & Teintes Romandie SA",
+    "adresse": "Avenue de Sévelin 20, 1004 Lausanne",
+    "iban": "CH56 0900 0000 1765 4321 0"
+  },
+  {
+    "nom": "Garage du Moléson SA",
+    "adresse": "Route de Riaz 112, 1630 Bulle",
+    "iban": "CH78 0076 8011 2233 4455 6"
+  },
+  {
+    "nom": "Télécom Gruyère SA",
+    "adresse": "Place du Marché 3, 1630 Bulle",
+    "iban": "CH63 0076 8011 7788 9900 1"
+  },
+  {
+    "nom": "Ferrures Alpines AG",
+    "adresse": "Industriestrasse 15, 3600 Thun",
+    "iban": "CH90 0079 0042 1122 3344 5"
+  },
+  {
+    "nom": "Transports Dousse Sàrl",
+    "adresse": "Zone industrielle 4, 1632 Riaz",
+    "iban": "CH11 0076 8300 5566 7788 9"
+  },
+  {
+    "nom": "Imprimerie du Gibloux SA",
+    "adresse": "Route de Farvagny 6, 1726 Farvagny",
+    "iban": "CH22 0076 8300 9900 1122 3"
+  },
+  {
+    "nom": "Holzwerk Schwarzwald GmbH",
+    "adresse": "Sägewerkstraße 9, 79853 Lenzkirch, Deutschland",
+    "iban": "DE89 3704 0044 0532 0130 00"
+  },
+  {
+    "nom": "Électricité Clément & Fils Sàrl",
+    "adresse": "Chemin des Crêts 2, 1630 Bulle",
+    "iban": "CH33 0076 8250 4455 6677 8"
+  },
+  {
+    "nom": "Fiduciaire Morel SA",
+    "adresse": "Rue Nicolas-Glasson 11, 1630 Bulle",
+    "iban": "CH44 0076 8011 9988 7766 5"
+  },
+  {
+    "nom": "Location Échafaudages Glâne SA",
+    "adresse": "Route de Siviriez 30, 1680 Romont",
+    "iban": "CH55 0076 8300 3344 5566 7"
+  }
+]

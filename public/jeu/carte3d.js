@@ -762,12 +762,18 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
   }
 
   // --- La route de la tournée ----------------------------------------------------------------
+  // Une étape ajoutée à la main (sans position dans tournee.js) se pose à côté de la précédente.
+  const POSITIONS = {}
+  stations.forEach((s, i) => {
+    const avant = i > 0 ? POSITIONS[stations[i - 1].id] : ETAPES.depart
+    POSITIONS[s.id] = ETAPES[s.id] ?? { ville: 'Sur la route', client: s.titre, lon: avant.lon + 0.03, lat: avant.lat + 0.02 }
+  })
   const ordre = stations.map((s) => s.id)
   const passages = [xz([ETAPES.depart.lon, ETAPES.depart.lat])]
   const indexEtapes = []
   for (const id of ordre) {
     for (const p of TRONCONS[id] ?? []) passages.push(xz(p))
-    const e = ETAPES[id]
+    const e = POSITIONS[id]
     passages.push(xz([e.lon, e.lat]))
     indexEtapes.push(passages.length - 1)
   }
@@ -807,7 +813,7 @@ export function creerCarte3D(conteneur, { stations, position, depuis, surClic })
   const reperes = []
   const COUL = { fait: 0x1f9a5a, ouvert: 0xe51f48, ferme: 0x9aa3ad }
   stations.forEach((s, i) => {
-    const e = ETAPES[s.id]
+    const e = POSITIONS[s.id]
     const [x, z] = xz([e.lon, e.lat])
     const y = sol(x, z)
     const g = new THREE.Group()

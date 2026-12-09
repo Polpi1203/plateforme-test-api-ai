@@ -83,7 +83,10 @@ export { ouvrirCle }
 
 // --- Le routeur : #/1, #/2… ----------------------------------------------------------
 let nettoyer = null
+let generation = 0
 async function afficher() {
+  // Si l'on change de page pendant un chargement, l'ancienne page abandonne.
+  const moi = ++generation
   const route = location.hash.replace(/^#\/?/, '')
   for (const a of nav.querySelectorAll('[data-section]')) a.classList.toggle('actif', SECTIONS.find((s) => s.route === a.dataset.section).actif(route))
   for (const a of sousNav.children) a.classList.toggle('actif', a.dataset.route === route)
@@ -102,8 +105,13 @@ async function afficher() {
     else if (route.startsWith('jeu/')) [module, titre] = [await import('../jeu/vue-niveau.js'), 'Le jeu']
     else if (route === 'bac-a-sable') [module, titre] = [await import('../vues/accueil.js'), 'Bac à sable']
     else [module, titre] = [await import('../jeu/vue-carte.js'), 'Le jeu']
+    if (moi !== generation) return
     vider(contenu)
     const n = await module.rendre(contenu, { ouvrirCle, route })
+    if (moi !== generation) {
+      if (typeof n === 'function') n()
+      return
+    }
     if (typeof n === 'function') nettoyer = n
     document.title = `${titre} · Labo API`
     window.scrollTo(0, 0)

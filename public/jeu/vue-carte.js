@@ -94,6 +94,7 @@ export async function rendre(racine, { ouvrirCle }) {
   let carte = null
   try {
     const { creerCarte3D } = await import('./carte3d.js')
+    if (!page.isConnected) return
     carte = creerCarte3D(scene3d, { stations, position, depuis: vue < 0 ? -1 : Math.min(vue, position), surClic: (id) => (location.hash = `#/jeu/${id}`) })
   } catch (e) {
     console.warn('Carte 3D indisponible', e)

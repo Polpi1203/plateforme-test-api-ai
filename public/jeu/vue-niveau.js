@@ -1,11 +1,15 @@
-// L'écran d'un niveau : le ticket, la requête à réparer, le juge, la réponse, et Marcel.
+// L'écran d'un niveau : une scène qui réagit, une console où l'on écrit la requête,
+// des voyants pour les objectifs, et Marcel quand ça bloque.
 
-import { h, vider, nombre, dollars, secondes, jsonEnCouleur } from '../js/ui.js'
+import { h, vider } from '../js/ui.js'
 import { appel, texteDe, fichierEnDataUrl } from '../js/api.js'
-import { NIVEAUX, CONVERSATION } from './niveaux.js'
+import { NIVEAUX } from './niveaux.js'
 import * as M from './moteur.js'
 import { editeur } from './editeur.js'
 import { creerMecano, expliquerErreur } from './mecano.js'
+import { creerPlateau } from './plateau.js'
+import { MISES_EN_SCENE } from './scenes.js'
+import { sons } from './sons.js'
 
 export async function rendre(racine, { route }) {
   const id = Number(route.split('/')[1])
@@ -22,107 +26,24 @@ export async function rendre(racine, { route }) {
   }
   M.commencer(id)
 
-  const nettoyages = []
+  const mod = niveau.special ? await import(`./speciaux/${niveau.special}.js`) : null
+  const mise = mod?.MISE || MISES_EN_SCENE[id] || { decor: 'reception', robot: { x: 410, y: 150, l: 135 } }
+  const total = NIVEAUX.filter((n) => !n.boss).length
+  const p = creerPlateau({ niveau, mise, numero: index + 1, total })
+  const s = {}
   const etat = { serie: 0, echecs: 0, dernier: null, requete: () => '' }
+  const nettoyages = p.nettoyages
 
-  // --- Marcel --------------------------------------------------------------------------
   const mecano = creerMecano({
     id,
     contexte: () => ({ niveau, requete: etat.requete(), dernier: etat.dernier }),
     surAide: () => {
       M.noterAide(id)
-      dessinerEtoiles()
+      p.etoiles()
     },
   })
 
-  // --- L'en-tête : retour, titre, étoiles, chrono ------------------------------------------------
-  const zoneEtoiles = h('div', { class: 'jeu-etoiles' })
-  const zoneChrono = h('div', { class: 'jeu-chrono' })
-  function dessinerEtoiles() {
-    const f = M.fiche(id)
-    const slots = [
-      ['Réparé', f.reussi],
-      [niveau.bonus + (niveau.serie && !f.bonus ? ` (série : ${etat.serie}/${niveau.serie})` : ''), f.bonus && f.reussi],
-      ['Sans aide', f.reussi && !f.aide, f.aide],
-    ]
-    vider(zoneEtoiles, slots.map(([t, allume, perdu]) => h('div', { class: 'etoile-slot' + (allume ? ' allume' : '') + (perdu ? ' perdu' : '') }, h('span', { class: 'etoile' }, '★'), h('span', {}, perdu ? t + ' (perdue)' : t))))
-  }
-  function majChrono() {
-    const f = M.fiche(id)
-    zoneChrono.textContent = '⏱ ' + M.chrono(M.duree(f)) + (f.reussi ? ' · code ' + M.code(niveau) : '')
-  }
-  const minuterie = setInterval(majChrono, 1000)
-  nettoyages.push(() => clearInterval(minuterie))
-
-  const tete = h(
-    'header',
-    { class: 'jeu-tete' },
-    h('a', { class: 'btn clair petit', href: '#/' }, '← La carte'),
-    h('div', { class: 'jeu-titre' }, h('p', { class: 'surtitre' }, niveau.boss ? 'Le boss' : `Panne ${index + 1} sur ${NIVEAUX.filter((n) => !n.boss).length} · ${niveau.lieu}`), h('h1', {}, niveau.titre)),
-    zoneEtoiles,
-    zoneChrono,
-  )
-
-  // --- Colonne de gauche : le ticket, les objectifs, le matériel ---------------------------------
-  const gauche = h('div', { class: 'colonne' })
-  const droite = h('div', { class: 'colonne jeu-droite' })
-  gauche.append(
-    h('div', { class: 'ticket' }, h('span', { class: 'ticket-tampon' }, niveau.boss ? 'BOSS' : `TICKET N° ${String(niveau.id).padStart(2, '0')}`), h('p', {}, niveau.ticket)),
-  )
-  const extra = dessinerExtra(niveau)
-  if (extra) gauche.append(extra)
-
-  // --- Colonne de droite : le juge et la réponse -----------------------------------------
-  const juge = h('div', { class: 'carte juge' })
-  const reponse = h('div', { class: 'colonne' })
-  droite.append(juge, reponse)
-  function afficherJuge(criteres, { attente = false } = {}) {
-    const f = M.fiche(id)
-    vider(
-      juge,
-      h('div', { class: 'ligne' }, h('h3', {}, 'Le juge'), h('span', { class: 'espace' }), h('span', { class: 'discret petit' }, `${f.essais} envoi(s)`)),
-      h(
-        'ul',
-        { class: 'criteres' },
-        criteres.map((c) => h('li', { class: attente ? 'attente' : c.ok ? 'ok' : 'ko' }, h('span', { class: 'puce' }, attente ? '·' : c.ok ? '✓' : '✗'), c.texte)),
-      ),
-      h('p', { class: 'bonus-ligne' }, h('span', { class: 'etoile' + (f.bonus ? ' allume' : '') }, '★'), ' Bonus : ', niveau.bonus, niveau.serie ? ` · série actuelle ${etat.serie}/${niveau.serie}` : ''),
-    )
-  }
-  afficherJuge(niveau.objectifs.map((t) => ({ texte: t })), { attente: true })
-
-  function afficherReponse(r, corps) {
-    const texte = r.ok ? texteDe(r.reponse) : ''
-    const appels = (r.reponse?.output || []).filter((x) => x.type === 'function_call')
-    const u = r.usage || {}
-    vider(
-      reponse,
-      h(
-        'div',
-        { class: 'carte colonne' },
-        h('div', { class: 'ligne' }, h('h3', {}, 'La réponse'), h('span', { class: 'espace' }), h('span', { class: `code-http c${String(r.statut)[0]}` }, r.statut || 'échec')),
-        !r.ok && h('div', { class: 'erreur' }, r.reponse?.error?.message || r.reponse?.erreur || 'Erreur'),
-        r.ok && texte && h('div', { class: 'texte-modele' }, texte),
-        r.ok &&
-          appels.map((a) =>
-            h('div', { class: 'appel-outil' }, h('p', { class: 'surtitre' }, 'Le modèle ne répond pas : il demande un outil'), h('p', { class: 'mono' }, `${a.name}(${a.arguments})`), h('p', { class: 'discret petit mono' }, `call_id : ${a.call_id}`)),
-          ),
-        r.ok &&
-          h(
-            'div',
-            { class: 'chiffres' },
-            chiffre('Jetons envoyés', nombre(u.entree)),
-            chiffre('Jetons écrits', nombre(u.sortie) + (u.reflexion ? ` (dont ${nombre(u.reflexion)} de réflexion)` : '')),
-            chiffre('Coût', dollars(r.cout), niveau.id === 4),
-            chiffre('Temps', secondes(r.duree_ms)),
-          ),
-        h('details', {}, h('summary', {}, 'La requête envoyée'), h('pre', { class: 'json', html: `<span class="b">POST</span> https://api.openai.com${niveau.chemin}\n\n` + jsonEnCouleur(corps) })),
-        h('details', {}, h('summary', {}, 'La réponse complète (JSON)'), h('pre', { class: 'json', html: jsonEnCouleur(r.reponse) })),
-      ),
-    )
-  }
-
-  // --- Après chaque envoi : juger, compter les étoiles, faire parler Marcel ------------------------
+  // --- Après chaque envoi : juger, allumer les voyants, compter les étoiles ------------------------
   function conclure(jugement, extraDernier = {}) {
     const criteres = jugement.criteres
     const reussi = criteres.every((c) => c.ok)
@@ -130,45 +51,59 @@ export async function rendre(racine, { route }) {
     if (niveau.serie) {
       etat.serie = reussi ? etat.serie + 1 : 0
       bonus = etat.serie >= niveau.serie
+      p.serie(etat.serie)
     } else bonus = reussi && Boolean(jugement.bonus)
     etat.dernier = { ...etat.dernier, ...extraDernier, criteres }
-    afficherJuge(criteres)
+    p.objectifs(criteres)
 
     if (reussi) {
       const res = M.noterReussite(id, bonus)
-      dessinerEtoiles()
-      majChrono()
-      if (res.premiereFois || res.nouveauBonus) victoire(res)
+      p.robot.etat('content')
+      p.etoiles()
+      p.chrono()
+      sons.succes()
+      if (res.premiereFois || res.nouveauBonus) setTimeout(() => victoire(res), 1400)
       else if (niveau.serie && !M.fiche(id).bonus) mecano.dire(`Encore juste ! Série : ${etat.serie}/${niveau.serie}. Continuez pour le bonus.`, { humeur: 'joie', duree: 5000 })
       else mecano.dire('Toujours réparé. Vous pouvez passer à la suite !', { humeur: 'joie', duree: 4000 })
     } else {
       etat.echecs += 1
-      if (niveau.serie && M.fiche(id).reussi) dessinerEtoiles()
+      p.robot.etat('repos')
+      if (niveau.serie && M.fiche(id).reussi) p.etoiles()
+      sons.ko()
       const rate = criteres.find((c) => !c.ok)
       const actions = etat.echecs >= 2 ? [{ texte: 'Un indice ?', fn: () => mecano.donnerIndice() }] : []
-      mecano.dire(h('div', {}, h('p', {}, 'Pas encore. Le juge bloque sur :'), h('p', { class: 'marcel-cite' }, rate?.texte || ''), etat.echecs >= 2 && h('p', { class: 'marcel-petit' }, 'Je peux vous aider si vous voulez.')), {
-        humeur: 'oups',
-        actions,
-      })
+      mecano.dire(h('div', {}, h('p', {}, 'Pas encore. Ce voyant reste rouge :'), h('p', { class: 'marcel-cite' }, rate?.texte || ''), etat.echecs >= 2 && h('p', { class: 'marcel-petit' }, 'Je peux vous aider si vous voulez.')), { humeur: 'oups', actions })
     }
   }
 
   function erreurApi(r) {
-    if (niveau.serie) etat.serie = 0
+    if (niveau.serie) {
+      etat.serie = 0
+      p.serie(0)
+    }
     etat.echecs += 1
-    afficherJuge(niveau.objectifs.map((t) => ({ texte: t, ok: false })))
+    p.objectifs(niveau.objectifs.map((t) => ({ texte: t, ok: false })))
     mecano.dire(expliquerErreur(r), { humeur: 'oups', actions: etat.echecs >= 2 ? [{ texte: 'Un indice ?', fn: () => mecano.donnerIndice() }] : [] })
   }
 
-  // Un envoi « standard » : on compte l'essai, on appelle, on affiche.
-  async function envoyerCorps(corps, etiquette) {
-    M.compterEssai(id)
-    const r = await appel(`jeu-${id}`, niveau.chemin, corps, { etiquette: etiquette || `Panne ${id} · essai ${M.fiche(id).essais}` })
+  function jsonCasse(a) {
+    etat.dernier = { erreurJson: `ligne ${a.ligne} : ${a.message}` }
+    p.robot.etat('erreur', '{ ? }')
+    p.secouer()
+    sons.erreur()
+    mecano.dire(h('div', {}, h('p', {}, `Le JSON ne se lit pas, ligne ${a.ligne} :`), h('p', { class: 'marcel-cite' }, a.message), h('p', { class: 'marcel-petit' }, 'Rien n’est parti : l’enveloppe n’a même pas quitté le bureau.')), { humeur: 'oups' })
+  }
+
+  // Un envoi : on compte l'essai, l'enveloppe part, revient, on affiche.
+  async function envoyerCorps(corps, etiquette, options = {}) {
+    if (!options.sansEssai) M.compterEssai(id)
+    const r = await p.envoyer(() => appel(`jeu-${id}`, options.chemin || niveau.chemin, corps, { etiquette: etiquette || `Panne ${id} · essai ${M.fiche(id).essais}` }), options)
     etat.dernier = { r, texte: r.ok ? texteDe(r.reponse) : '' }
+    p.afficherReponse(r, corps, options.chemin || niveau.chemin)
     return r
   }
 
-  // --- La victoire -------------------------------------------------------------------
+  // --- La victoire -------------------------------------------------------------------------------
   const voile = h('div', { class: 'victoire-voile', onclick: (e) => e.target === voile && voile.classList.remove('ouvert') })
   const surEchap = (e) => e.key === 'Escape' && voile.classList.remove('ouvert')
   document.addEventListener('keydown', surEchap)
@@ -179,6 +114,7 @@ export async function rendre(racine, { route }) {
     const suivant = NIVEAUX[index + 1]
     const code = M.code(niveau)
     mecano.fermer()
+    sons.victoire()
     vider(
       voile,
       h(
@@ -202,70 +138,82 @@ export async function rendre(racine, { route }) {
     confettis(voile)
   }
 
-  // --- Montage -------------------------------------------------------------------------------
-  racine.append(h('div', { class: 'page jeu-niveau' }, tete, h('div', { class: 'jeu-grille' }, gauche, droite)), mecano.element, voile)
-  dessinerEtoiles()
-  majChrono()
+  // --- Montage -------------------------------------------------------------------------------------
+  racine.append(p.element, mecano.element, voile)
+  const fiche = M.fiche(id)
+  p.robot.etat(fiche.reussi ? 'repos' : 'casse', fiche.reussi ? '' : 'ERR')
+  p.objectifs(niveau.objectifs.map((t) => ({ texte: t })), { enAttente: true })
+  mise.preparer?.(p, s)
 
-  const api = { niveau, gauche, droite, mecano, etat, envoyerCorps, afficherReponse, afficherJuge, conclure, erreurApi, remplirFichiers, nettoyages }
-  if (niveau.special) {
-    const mod = await import(`./speciaux/${niveau.special}.js`)
-    await mod.monter(api)
-  } else montageStandard(api)
+  const api = { niveau, p, s, mise, mecano, etat, envoyerCorps, conclure, erreurApi, jsonCasse, remplirFichiers, nettoyages, editeur }
+  if (mod) await mod.monter(api)
+  else montageStandard(api)
 
-  if (M.fiche(id).essais === 0) setTimeout(() => mecano.dire(niveau.boss ? 'Le dernier dossier. Je vous regarde faire !' : 'Lisez le ticket, réparez la requête, puis « Envoyer ». Je suis là si ça bloque : cliquez sur moi.', { duree: 7000 }), 600)
+  if (fiche.essais === 0 && !fiche.reussi) {
+    p.briefing().then(() => setTimeout(() => mecano.dire(niveau.boss ? 'Le dernier dossier. Je vous regarde faire !' : 'Réparez la requête dans la console, à droite, puis « Envoyer ». Je suis là si ça bloque : cliquez sur moi.', { duree: 7000 }), 300))
+  }
 
   return () => nettoyages.forEach((fn) => fn())
 }
 
-// Le niveau standard : un éditeur, un bouton Envoyer.
+// Le niveau standard : une requête à réparer dans la console, un bouton Envoyer.
 function montageStandard(api) {
-  const { niveau, gauche, mecano, etat } = api
-  const cle = `jeu:requete:${niveau.id}`
-  const sauve = localStorage.getItem('labo:' + cle)
-  const ed = editeur({ valeur: sauve ?? niveau.depart, lignes: 18, surChangement: (t) => localStorage.setItem('labo:' + cle, t) })
+  const { niveau, p, s, mise, mecano, etat } = api
+  const cle = `labo:jeu:requete:${niveau.id}`
+  const ed = editeur({
+    valeur: localStorage.getItem(cle) ?? niveau.depart,
+    lignes: 16,
+    surChangement: (t) => {
+      localStorage.setItem(cle, t)
+      surEdition()
+    },
+  })
   etat.requete = () => ed.lire()
-  const bouton = h('button', { class: 'btn rouge gros', onclick: envoyer }, 'Envoyer')
-  gauche.append(
+  const bouton = h('button', { class: 'bouton-envoyer', onclick: envoyer }, h('span', {}, '✉'), 'Envoyer')
+  p.corpsRequete.append(
     h(
       'div',
-      { class: 'carte colonne carte-editeur' },
-      h(
-        'div',
-        { class: 'ligne' },
-        h('span', { class: 'mono petit' }, h('b', {}, 'POST'), ` https://api.openai.com${niveau.chemin}`),
-        h('span', { class: 'espace' }),
-        h('button', { class: 'btn clair petit', onclick: () => ed.formater() }, 'Mettre en forme'),
-        h('button', { class: 'btn clair petit', onclick: () => ed.ecrire(niveau.depart) }, 'Recommencer'),
-      ),
-      ed.element,
-      h('div', { class: 'ligne' }, bouton, h('span', { class: 'discret petit' }, 'Ctrl + Entrée pour envoyer')),
+      { class: 'console-ligne' },
+      h('span', { class: 'console-adresse' }, h('b', {}, 'POST'), ` https://api.openai.com${niveau.chemin}`),
+      h('span', { class: 'espace' }),
+      h('button', { class: 'console-mini', onclick: () => ed.formater() }, 'Mettre en forme'),
+      h('button', { class: 'console-mini', onclick: () => ed.ecrire(niveau.depart) }, 'Recommencer'),
     ),
+    ed.element,
+    h('div', { class: 'console-ligne' }, bouton, h('span', { class: 'console-gris' }, 'Ctrl + Entrée')),
   )
   ed.zone.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) envoyer()
   })
+  function surEdition() {
+    if (!mise.surEdition) return
+    const a = ed.analyser()
+    mise.surEdition(p, s, a.ok ? a.valeur : null)
+  }
+  surEdition()
 
   async function envoyer() {
+    if (bouton.disabled) return
     const a = ed.analyser()
     if (!a.ok) {
-      etat.dernier = { erreurJson: `ligne ${a.ligne} : ${a.message}` }
       ed.allerLigne(a.ligne)
-      mecano.dire(h('div', {}, h('p', {}, `Le JSON ne se lit pas, ligne ${a.ligne} :`), h('p', { class: 'marcel-cite' }, a.message), h('p', { class: 'marcel-petit' }, 'Rien n’est parti : l’API n’a même pas été appelée.')), { humeur: 'oups' })
-      return
+      return api.jsonCasse(a)
     }
     bouton.disabled = true
-    bouton.textContent = 'Envoi…'
+    mecano.fermer()
     try {
       const corps = await api.remplirFichiers(structuredClone(a.valeur))
       const r = await api.envoyerCorps(corps)
-      api.afficherReponse(r, corps)
-      if (!r.ok) return api.erreurApi(r)
-      const jugement = niveau.juger({ corps, r, texte: texteDe(r.reponse), fiche: M.fiche(niveau.id) })
+      if (!r.ok) {
+        mise.surErreur?.(p, s, r)
+        return api.erreurApi(r)
+      }
+      const texte = texteDe(r.reponse)
+      const jugement = niveau.juger({ corps, r, texte, fiche: M.fiche(niveau.id) })
+      await mise.jouer?.(p, s, { r, corps, texte, jugement, reussi: jugement.criteres.every((c) => c.ok) })
       api.conclure(jugement)
     } finally {
       bouton.disabled = false
-      bouton.textContent = 'Envoyer'
     }
   }
 }
@@ -282,40 +230,6 @@ async function remplirFichiers(o) {
   }
   return o
 }
-
-function dessinerExtra(niveau) {
-  if (niveau.extra === 'conversation') {
-    return h(
-      'div',
-      { class: 'carte colonne' },
-      h('h3', {}, 'La conversation d’avant'),
-      h('p', { class: 'discret petit' }, 'Elle s’est bien passée… mais le programme ne l’a pas renvoyée au modèle.'),
-      h('div', { class: 'fil' }, CONVERSATION.map((m) => h('div', { class: 'bulle ' + (m.role === 'user' ? 'moi' : 'ia') }, h('div', { class: 'meta' }, m.role === 'user' ? 'Léa (user)' : 'Assistant (assistant)'), m.content))),
-    )
-  }
-  if (niveau.extra?.startsWith('pdf:')) {
-    const url = '/' + niveau.extra.slice(4)
-    return h(
-      'div',
-      { class: 'carte colonne' },
-      h('div', { class: 'ligne' }, h('h3', {}, 'La facture'), h('span', { class: 'espace' }), h('a', { class: 'petit', href: url, target: '_blank' }, 'Ouvrir en grand')),
-      h('iframe', { src: url + '#toolbar=0&view=FitH', class: 'apercu-pdf', title: 'Facture' }),
-      h('p', { class: 'discret petit' }, 'Dans la requête, "{{' + url.split('/').pop() + '}}" est remplacé par le contenu du PDF au moment de l’envoi.'),
-    )
-  }
-  if (niveau.extra === 'fiche-outil') {
-    return h(
-      'div',
-      { class: 'carte colonne' },
-      h('h3', {}, 'Ce que le programme du garage sait faire'),
-      h('div', { class: 'boite code' }, 'voir_agenda(jour)\n→ les créneaux libres de ce jour\n   jour : lundi, mardi, mercredi, jeudi ou vendredi'),
-      h('p', { class: 'discret petit' }, 'Le modèle ne verra jamais ce code. Il ne verra que ce que vous écrivez dans « tools ».'),
-    )
-  }
-  return null
-}
-
-const chiffre = (titre, valeur, fort) => h('div', { class: 'chiffre' + (fort ? ' fort' : '') }, h('span', {}, titre), h('b', {}, valeur))
 
 function confettis(parent) {
   const couleurs = ['#e51f48', '#f5b301', '#1f7a4d', '#1f5fa8', '#ffffff']

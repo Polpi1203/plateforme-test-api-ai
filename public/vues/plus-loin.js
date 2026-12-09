@@ -11,7 +11,7 @@ const CARTE = [
   ['exemples/', 'Deux petits programmes sans interface : un appel, et un agent complet en moins de 100 lignes.', 'moyen'],
   ['public/vues/', 'L’écran de chaque atelier et sa logique (ce qui est envoyé, ce qu’on fait de la réponse).', 'moyen'],
   ['public/js/api.js', 'Le seul endroit qui appelle l’API : il note chaque appel, compte les jetons et le prix.', 'moyen'],
-  ['public/jeu/', 'Le reste du jeu : la carte 3D, Marcel le mécano, les étoiles et les codes, l’éditeur de requête.', 'avancé'],
+  ['public/jeu/', 'Le reste du jeu : la carte 3D, les scènes, Marcel le dépanneur, les étoiles et les codes, l’éditeur de requête.', 'avancé'],
   ['classement.js', 'Le tableau de la classe, à projeter : il reçoit les scores et les trie.', 'avancé'],
   ['serveur.js', 'Le petit serveur : il sert les pages et transmet vos appels à OpenAI, avec la clé.', 'avancé'],
 ]
@@ -83,7 +83,7 @@ const RECETTES = [
     fichier: 'public/jeu/niveaux.js',
     etapes: [
       'Tout en bas du fichier, juste avant le niveau du boss (« id: 11 »), collez ce bloc.',
-      'Enregistrez, rechargez la carte : une nouvelle étape apparaît sur la route, juste avant le garage.',
+      'Enregistrez, rechargez la carte : une nouvelle étape apparaît dans la liste des pannes.',
       'Le juge reçoit la requête envoyée (corps), la réponse (r) et son texte (texte). Changez le défi, puis faites-le jouer à votre voisin.',
     ],
     code: `{

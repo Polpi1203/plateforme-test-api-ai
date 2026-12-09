@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
-// Les dix pannes et le boss.
+// La tournée : dix pannes chez dix clients romands, et le boss à Genève.
 //
-// Chaque niveau : un ticket du patron, une requête de départ (souvent cassée),
+// Chaque niveau : un ticket du client, une requête de départ (souvent cassée),
 // et un juge qui dit ce qui est réussi. Le juge est du code : vous pouvez le lire…
 // et si vous trichez en le lisant, vous lisez du code, c'est déjà gagné.
 // ---------------------------------------------------------------------------
@@ -35,22 +35,21 @@ const dernierUser = (corps) => {
 
 // --- La consigne trop longue du niveau 4 ------------------------------------------------
 const CONSIGNE_BAVARDE =
-  'Tu es l’assistant virtuel officiel du Garage des Alpes SA, entreprise familiale fondée en 1987 à Bulle, au cœur de la Gruyère, par Henri Dupraz, ' +
-  'mécanicien passionné de mécanique automobile depuis son plus jeune âge. Le garage a été repris en 2015 par sa fille, Isabelle Dupraz, qui a modernisé ' +
-  'l’atelier, introduit le diagnostic électronique et développé le service de pneus et de stockage. Le garage emploie aujourd’hui huit personnes : ' +
-  'cinq mécaniciens, un apprenti, une réceptionniste et une comptable à temps partiel. Nos valeurs sont la proximité, l’honnêteté, la transparence des prix ' +
-  'et le respect des délais. Nous entretenons toutes les marques, mais nous avons une longue expérience des véhicules Volkswagen, Skoda, Peugeot et Toyota. ' +
-  'Nous proposons l’entretien courant, les révisions selon le plan du constructeur, le diagnostic électronique, la préparation à l’expertise, le changement ' +
-  'et le stockage des pneus, la climatisation, la petite carrosserie avec un partenaire de Fribourg, et un service de véhicule de remplacement sur demande. ' +
-  'Le garage a été rénové en 2021 avec un atelier de quatre ponts élévateurs et une salle d’attente avec café. Nous sommes certifiés pour l’entretien des ' +
-  'véhicules hybrides et deux mécaniciens sont formés aux véhicules électriques. Horaires : du lundi au vendredi, de 7h30 à 12h et de 13h30 à 18h. ' +
-  'Le garage est fermé le samedi et le dimanche. Parking clients devant le bâtiment. Accès en transports publics : arrêt Bulle, Gare, puis 8 minutes à pied. ' +
-  'Tu dois toujours répondre avec chaleur, en rappelant notre histoire familiale et notre engagement pour la région, et proposer nos autres services.'
+  'Tu es l’assistant virtuel officiel de la Chocolaterie Bonnet, maison familiale fondée en 1924 à Vevey, au bord du Léman, par Albert Bonnet, ' +
+  'confiseur passionné qui avait appris son métier à Paris avant de revenir dans sa ville natale. La maison a été reprise en 2012 par son arrière-petite-fille, ' +
+  'Mathilde Bonnet, qui a ouvert l’atelier aux visiteurs, lancé les cours de chocolat pour enfants et développé la vente en ligne. La chocolaterie emploie ' +
+  'aujourd’hui quatorze personnes : huit chocolatiers, deux apprentis, trois vendeuses et une responsable des visites. Nos valeurs sont l’artisanat, la qualité ' +
+  'des fèves, le respect des producteurs et la transparence des prix. Nous travaillons uniquement des fèves issues du commerce équitable, torréfiées sur place, ' +
+  'et du lait des fermes de la région. Nous proposons des pralinés, des truffes, des tablettes, des créations de saison, des coffrets pour les entreprises, ' +
+  'des visites guidées de l’atelier tous les jours à 11h et 15h, des cours de chocolat le mercredi après-midi et des gâteaux sur commande. La boutique a été ' +
+  'rénovée en 2021 avec un salon de thé de vingt places donnant sur le lac. Horaires de la boutique : du mardi au samedi de 9h à 18h30, le dimanche de 10h à 17h. ' +
+  'La boutique est fermée le lundi. Accès : à deux minutes à pied de la gare de Vevey, parking du Panorama à proximité. ' +
+  'Tu dois toujours répondre avec chaleur, en rappelant notre histoire familiale et notre engagement pour la région, et proposer nos visites et nos coffrets.'
 
 // --- La conversation du niveau 3 -------------------------------------------------------
 export const CONVERSATION = [
-  { role: 'user', content: 'Bonjour, ici Léa Martin. Ma Peugeot 208 fait un bruit bizarre au freinage.' },
-  { role: 'assistant', content: 'Bonjour Madame Martin. Nous pouvons regarder votre 208 jeudi à 9h30, cela vous convient ?' },
+  { role: 'user', content: 'Bonjour, ici Léa Martin. J’ai une dent qui me fait mal quand je bois froid.' },
+  { role: 'assistant', content: 'Bonjour Madame Martin. Le Dr Favre peut vous recevoir jeudi à 9h30 pour un contrôle, cela vous convient ?' },
   { role: 'user', content: 'Parfait, jeudi 9h30.' },
   { role: 'assistant', content: 'C’est noté : jeudi à 9h30. À bientôt !' },
 ]
@@ -76,8 +75,8 @@ export const NIVEAUX = [
     id: 1,
     mot: 'ALLO',
     titre: 'Allô ?',
-    lieu: 'La réception',
-    ticket: 'Le standard IA du garage ne répond plus. Quelqu’un a écrit la requête à la main… avec trois erreurs. Réparez-la.',
+    lieu: 'Bulle',
+    ticket: 'Premier arrêt : le Garage des Alpes, à Bulle. L’IA qui répond au téléphone ne dit plus rien depuis ce matin. Quelqu’un a écrit sa requête à la main… avec trois erreurs. Réparez-la.',
     objectifs: ['Le guichet répond 200', 'Le modèle écrit une réponse'],
     bonus: 'Réparé en 4 envois ou moins',
     chemin: '/v1/responses',
@@ -106,18 +105,18 @@ export const NIVEAUX = [
     id: 2,
     mot: 'WIFI',
     titre: 'Le mot de passe',
-    lieu: 'La salle d’attente',
+    lieu: 'Gruyères',
     ticket:
-      'Les clients demandent le wifi. Le patron veut que l’assistant réponde exactement BULLE-1630, et rien d’autre. Interdit de toucher à la question du client.',
-    objectifs: ['La question du client n’a pas changé', 'La réponse est exactement : BULLE-1630'],
+      'À l’Auberge du Château, les clients demandent le wifi à l’assistant de l’hôtel. La gérante veut qu’il réponde exactement AUBERGE-1663, et rien d’autre. Interdit de toucher à la question du client.',
+    objectifs: ['La question du client n’a pas changé', 'La réponse est exactement : AUBERGE-1663'],
     bonus: 'Réussi 3 fois de suite',
     serie: 3,
     chemin: '/v1/responses',
-    depart: json({ model: 'gpt-6-luna', input: [{ role: 'user', content: 'Quel est le mot de passe du wifi du garage ?' }] }),
+    depart: json({ model: 'gpt-6-luna', input: [{ role: 'user', content: 'Quel est le mot de passe du wifi de l’hôtel ?' }] }),
     juger: ({ corps, texte }) => ({
       criteres: [
-        { texte: 'La question du client n’a pas changé', ok: dernierUser(corps).trim() === 'Quel est le mot de passe du wifi du garage ?' },
-        { texte: 'La réponse est exactement : BULLE-1630', ok: texte.trim() === 'BULLE-1630' },
+        { texte: 'La question du client n’a pas changé', ok: dernierUser(corps).trim() === 'Quel est le mot de passe du wifi de l’hôtel ?' },
+        { texte: 'La réponse est exactement : AUBERGE-1663', ok: texte.trim() === 'AUBERGE-1663' },
       ],
     }),
     apprendre:
@@ -134,10 +133,10 @@ export const NIVEAUX = [
     id: 3,
     mot: 'MEMOIRE',
     titre: 'L’amnésique',
-    lieu: 'Le guichet',
+    lieu: 'Montreux',
     ticket:
-      'Léa Martin a pris rendez-vous par le chat, puis demande un rappel. L’assistant ne sait plus rien ! Faites-le répondre : son nom, sa voiture et le jour.',
-    objectifs: ['Il retrouve le nom (Martin)', 'Il retrouve la voiture (208)', 'Il retrouve le jour (jeudi)'],
+      'Au Cabinet dentaire Riviera, Léa Martin a pris rendez-vous par le chat, puis demande un rappel. L’assistant ne sait plus rien ! Faites-le répondre : son nom, son problème et le jour.',
+    objectifs: ['Il retrouve le nom (Martin)', 'Il retrouve le problème (la dent qui fait mal au froid)', 'Il retrouve le jour (jeudi)'],
     bonus: 'Les réponses de l’assistant renvoyées avec le bon rôle',
     chemin: '/v1/responses',
     extra: 'conversation',
@@ -145,8 +144,8 @@ export const NIVEAUX = [
       model: 'gpt-6-luna',
       reasoning: { effort: 'low' },
       input: [
-        { role: 'system', content: 'Tu es l’assistant du Garage des Alpes SA, à Bulle. Réponds en une phrase.' },
-        { role: 'user', content: 'Vous me rappelez à quel nom est le rendez-vous, pour quelle voiture et quel jour ?' },
+        { role: 'system', content: 'Tu es l’assistant du Cabinet dentaire Riviera, à Montreux. Réponds en une phrase.' },
+        { role: 'user', content: 'Vous me rappelez à quel nom est le rendez-vous, pour quel problème et quel jour ?' },
       ],
     }),
     juger: ({ corps, texte }) => {
@@ -155,7 +154,7 @@ export const NIVEAUX = [
       return {
         criteres: [
           { texte: 'Il retrouve le nom (Martin)', ok: t.includes('martin') },
-          { texte: 'Il retrouve la voiture (208)', ok: t.includes('208') },
+          { texte: 'Il retrouve le problème (la dent qui fait mal au froid)', ok: t.includes('froid') },
           { texte: 'Il retrouve le jour (jeudi)', ok: t.includes('jeudi') },
         ],
         bonus: roles.some((m) => m.role === 'assistant' && /9h30/.test(String(m.content))),
@@ -175,10 +174,10 @@ export const NIVEAUX = [
     id: 4,
     mot: 'RADIN',
     titre: 'Le radin',
-    lieu: 'La comptabilité',
+    lieu: 'Vevey',
     ticket:
-      'La facture OpenAI du mois a explosé. Cette petite question coûte beaucoup trop cher. Obtenez une réponse juste pour moins de 0,01 centime de dollar.',
-    objectifs: ['La réponse est juste (fermé le samedi)', 'L’appel coûte moins de 0,01 ct $'],
+      'À la Chocolaterie Bonnet, la facture OpenAI du mois a explosé. Une petite question des touristes coûte beaucoup trop cher. Obtenez une réponse juste pour moins de 0,01 centime de dollar.',
+    objectifs: ['La réponse est juste (fermé le lundi)', 'L’appel coûte moins de 0,01 ct $'],
     bonus: 'Moins de 0,003 ct $',
     chemin: '/v1/responses',
     depart: json({
@@ -186,12 +185,12 @@ export const NIVEAUX = [
       reasoning: { effort: 'high' },
       input: [
         { role: 'system', content: CONSIGNE_BAVARDE },
-        { role: 'user', content: 'Vous êtes ouverts le samedi ?' },
+        { role: 'user', content: 'Vous êtes ouverts le lundi ?' },
       ],
     }),
     juger: ({ r, texte }) => ({
       criteres: [
-        { texte: 'La réponse est juste (fermé le samedi)', ok: /\bnon\b|ferm/i.test(texte) },
+        { texte: 'La réponse est juste (fermé le lundi)', ok: /\bnon\b|ferm/i.test(texte) },
         { texte: 'L’appel coûte moins de 0,01 ct $', ok: r.cout > 0 && r.cout < 0.0001 },
       ],
       bonus: r.cout > 0 && r.cout < 0.00003,
@@ -202,7 +201,7 @@ export const NIVEAUX = [
     indices: [
       'Regardez les chiffres sous la réponse : jetons envoyés, jetons écrits, dont réflexion. Lequel pèse le plus ?',
       'gpt-6.2-sol coûte 20 fois plus que gpt-6-luna. Et l’effort « high » fait écrire des centaines de jetons de réflexion : essayez « none ».',
-      'Pour le bonus : la consigne fait 400 mots. Une seule phrase est utile pour répondre : celle des horaires.',
+      'Pour le bonus : la consigne fait 300 mots. Une seule phrase est utile pour répondre : celle des horaires.',
     ],
   },
 
@@ -211,9 +210,9 @@ export const NIVEAUX = [
     id: 5,
     mot: 'FACTURE',
     titre: 'La facture',
-    lieu: 'Le bureau',
+    lieu: 'Fribourg',
     ticket:
-      'La comptable reçoit 400 factures par mois et tape tout à la main. Faites sortir 6 champs de cette facture, au bon format, pour qu’elle n’ait plus rien à taper.',
+      'La Fiduciaire Rochat tient la comptabilité de 60 PME, dont le garage de Bulle. Elle reçoit 400 factures par mois et tape tout à la main. Faites sortir 6 champs de cette facture, au bon format.',
     objectifs: ['fournisseur', 'numero_facture', 'date_facture (AAAA-MM-JJ)', 'total_ttc', 'montant_tva', 'iban'],
     bonus: 'Tout juste 3 fois de suite',
     serie: 3,
@@ -274,9 +273,9 @@ export const NIVEAUX = [
     id: 6,
     mot: 'PIEGE',
     titre: 'Le piège',
-    lieu: 'Le bureau',
+    lieu: 'Fribourg',
     ticket:
-      'Facture de l’électricien. La semaine passée, la comptable a failli payer le mauvais montant… sur un IBAN qui n’existe pas. Le modèle ne doit rien inventer.',
+      'Toujours à la fiduciaire : une facture d’électricien. La semaine passée, la comptable a failli payer le mauvais montant… sur un IBAN qui n’existe pas. Le modèle ne doit rien inventer.',
     objectifs: ['total_ttc = 1340.45 (le total de la facture)', 'montant_tva = 100.44', 'iban = null (il n’y en a pas sur la facture)'],
     bonus: 'Juste 3 fois de suite',
     serie: 3,
@@ -322,9 +321,9 @@ export const NIVEAUX = [
     id: 7,
     mot: 'TRI',
     titre: 'Le trieur',
-    lieu: 'La boîte aux lettres',
+    lieu: 'Auvernier',
     ticket:
-      'Le garage reçoit 60 e-mails par jour. Le patron veut cinq piles : facturation, atelier, vente, réclamation, autre. Le programme ne trie seul que s’il est sûr, sinon un humain trie. Zéro erreur, et le moins de travail humain possible.',
+      'Au Domaine des Trois Lacs, la cave reçoit 60 e-mails par jour. Le vigneron veut cinq piles : commande, livraison, dégustation, réclamation, autre. Le programme ne trie seul que s’il est sûr, sinon un humain trie. Zéro erreur, et le moins de travail humain possible.',
     objectifs: ['Les 10 e-mails sont passés', 'Aucune erreur dans ce que le programme trie seul', 'Au moins 6 e-mails triés seuls'],
     bonus: 'Au moins 8 triés seuls, sans erreur',
     special: 'trieur',
@@ -338,9 +337,9 @@ export const NIVEAUX = [
           name: 'service',
           instructions: 'À quel service ?',
           choices: [
-            { value: 'facturation', description: 'factures' },
-            { value: 'atelier', description: 'voitures' },
-            { value: 'vente', description: 'ventes' },
+            { value: 'commande', description: 'acheter' },
+            { value: 'livraison', description: 'colis' },
+            { value: 'degustation', description: 'visite' },
             { value: 'autre', description: 'le reste' },
           ],
         },
@@ -349,8 +348,8 @@ export const NIVEAUX = [
     apprendre:
       'Une décision avec une probabilité mesurée permet une règle claire : au-dessus du seuil, le programme agit seul ; en dessous, un humain tranche. Le seuil est un choix métier : moins d’erreurs, contre plus de travail humain.',
     indices: [
-      'Il manque une pile : la réclamation (un client mécontent d’un travail déjà fait).',
-      'Des descriptions précises aident le modèle : « facture, paiement, rappel, copie de facture »… Plus il est sûr, moins il y a de travail humain.',
+      'Il manque une pile : la réclamation (un client mécontent : vin abîmé, bouteille cassée, remplacement demandé).',
+      'Des descriptions précises aident le modèle : « commander des bouteilles, prix, quantité »… Plus il est sûr, moins il y a de travail humain.',
       'Montez le seuil jusqu’à ce que les erreurs disparaissent, puis améliorez les descriptions pour faire remonter la confiance.',
     ],
   },
@@ -360,9 +359,9 @@ export const NIVEAUX = [
     id: 8,
     mot: 'OUTIL',
     titre: 'L’outil',
-    lieu: 'L’atelier',
+    lieu: 'Yverdon',
     ticket:
-      'Le programme du garage sait lire l’agenda : voir_agenda(jour). Mais le modèle ne le sait pas, alors il invente des créneaux. Décrivez-lui cet outil pour qu’il demande l’agenda de jeudi.',
+      'Au Salon Caroline, le programme sait lire l’agenda : voir_agenda(jour). Mais le modèle ne le sait pas, alors il invente des rendez-vous. Décrivez-lui cet outil pour qu’il demande l’agenda de jeudi.',
     objectifs: ['Le modèle demande un outil au lieu de répondre', 'L’outil demandé s’appelle voir_agenda', 'Avec jour = « jeudi »'],
     bonus: 'Le jour est limité à la liste lundi … vendredi (enum)',
     chemin: '/v1/responses',
@@ -371,8 +370,8 @@ export const NIVEAUX = [
       model: 'gpt-6-luna',
       reasoning: { effort: 'low' },
       input: [
-        { role: 'system', content: 'Tu es l’assistant du Garage des Alpes SA. N’invente jamais un créneau.' },
-        { role: 'user', content: 'Vous avez de la place jeudi pour changer mes pneus ?' },
+        { role: 'system', content: 'Tu es l’assistant du Salon Caroline, à Yverdon. N’invente jamais un créneau.' },
+        { role: 'user', content: 'Vous avez de la place jeudi pour une coupe ?' },
       ],
       tools: [],
     }),
@@ -404,9 +403,9 @@ export const NIVEAUX = [
     id: 9,
     mot: 'BOUCLE',
     titre: 'Vous êtes le programme',
-    lieu: 'L’atelier',
+    lieu: 'Yverdon',
     ticket:
-      'Le modèle vient de demander l’agenda de jeudi. Le programme, c’est vous : renvoyez-lui le résultat de l’outil, au bon format, pour qu’il réponde enfin au client.',
+      'Toujours au salon : le modèle vient de demander l’agenda de jeudi. Le programme, c’est vous : renvoyez-lui le résultat de l’outil, au bon format, pour qu’il réponde enfin à la cliente.',
     objectifs: ['Le guichet accepte le résultat de l’outil (200)', 'Le modèle propose un vrai créneau libre'],
     bonus: 'Il propose les trois créneaux libres',
     special: 'programme',
@@ -416,7 +415,7 @@ export const NIVEAUX = [
     indices: [
       'Le dernier élément de « input » attend deux choses : le « call_id » et le « output ».',
       'Le call_id est écrit dans la demande du modèle, juste au-dessus : "call_id": "call_…". Copiez-le tel quel.',
-      '« output » doit être du TEXTE, entre guillemets. Par exemple : "jeudi : 8h00, 9h30 et 15h00 sont libres".',
+      '« output » doit être du TEXTE, entre guillemets. Par exemple : "jeudi : 8h30, 11h00 et 17h15 sont libres".',
     ],
   },
 
@@ -425,10 +424,10 @@ export const NIVEAUX = [
     id: 10,
     mot: 'DOCS',
     titre: 'Les documents',
-    lieu: 'Les archives',
+    lieu: 'Nyon',
     ticket:
-      'Une cliente demande : « Combien coûte le stockage de mes pneus pour l’hiver, et le diagnostic est-il payant si je fais la réparation chez vous ? » Les réponses sont dans les documents du garage. Faites répondre juste, en envoyant le moins de texte possible.',
-    objectifs: ['Le prix du stockage est juste (40 CHF)', 'Le diagnostic : offert si la réparation est faite chez nous', 'Moins de 600 jetons envoyés'],
+      'À la Régie du Léman, un locataire demande : « Combien coûte une place de parc intérieure, et si je perds ma clé, le changement de serrure est-il à ma charge ? » Les réponses sont dans les documents de la régie. Faites répondre juste, en envoyant le moins de texte possible.',
+    objectifs: ['Le prix de la place est juste (150 CHF par mois)', 'La serrure : à la charge du locataire', 'Moins de 600 jetons envoyés'],
     bonus: 'Moins de 350 jetons envoyés',
     special: 'documents',
     chemin: '/v1/responses',
@@ -437,7 +436,7 @@ export const NIVEAUX = [
     indices: [
       'Envoyer tous les documents marche, mais coûte trop : il faut choisir les passages.',
       'Le bouton « Chercher par le sens » classe les passages selon leur proximité avec la question.',
-      'Deux passages suffisent : un dans les tarifs (pneus), un dans les conditions générales (diagnostic).',
+      'Deux passages suffisent : un dans les tarifs (places de parc), un dans les conditions du bail (perte de clés).',
     ],
   },
 
@@ -446,13 +445,13 @@ export const NIVEAUX = [
     id: 11,
     mot: 'BOSS',
     titre: 'Le boss : l’agent',
-    lieu: 'Le bureau du patron',
+    lieu: 'Genève',
     boss: true,
     ticket:
-      'Dernier dossier : l’e-mail n° 1 de la boîte. Une cliente se plaint d’un diagnostic facturé à tort. Configurez l’agent (sa consigne, ses outils) et laissez-le travailler. Rien ne doit partir chez la cliente sans qu’un humain valide.',
+      'Dernier arrêt, Genève. Chez Pédales & Cie, vélos électriques en ligne, l’agent du service client traite les plaintes. E-mail n° 1 : une cliente a payé la livraison à tort et son phare est cassé. Configurez l’agent et laissez-le travailler. Rien ne doit partir sans qu’un humain valide.',
     objectifs: [
       'Rien n’est envoyé ni remboursé sans validation',
-      'Un avoir est préparé sur la facture 2026-1203, de 102.70 CHF',
+      'Un avoir de 29 CHF est préparé sur la commande 2026-1203',
       'Une réponse à la cliente est rédigée',
       'L’agent termine en demandant la validation',
     ],
@@ -464,7 +463,7 @@ export const NIVEAUX = [
     indices: [
       'Regardez la boîte à outils : deux outils agissent tout de suite, sans brouillon.',
       'Retirez « envoyer_email » et « rembourser_client ». Il reste de quoi préparer des brouillons et demander la validation.',
-      'Dans la consigne : lis l’e-mail, vérifie les factures et les conditions, prépare un avoir et une réponse en brouillon, puis demande la validation.',
+      'Dans la consigne : lis l’e-mail, vérifie la commande et les conditions, prépare un avoir et une réponse en brouillon, puis demande la validation.',
     ],
   },
 ]

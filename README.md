@@ -1,6 +1,6 @@
-# Labo API · le Garage des Alpes a acheté une IA
+# Labo API · la tournée des clients romands
 
-**Et rien ne marche.** Dix pannes et un boss : à chaque niveau, une vraie requête à l’API d’OpenAI, cassée ou trop chère, que vous réparez vous-même. Un juge automatique vérifie, les étoiles tombent, et le classement de la classe s’affiche en direct.
+**Neuf clients ont branché une IA, et rien ne marche.** Vous êtes l’équipe IA d’une agence de Lausanne. Votre camionnette fait la tournée, de Bulle à Genève, sur une carte 3D de la Suisse romande. Chez chaque client, une vraie requête à l’API d’OpenAI est cassée ou trop chère : vous la réparez, vous l’envoyez, les voyants passent au vert, les étoiles tombent, et le classement de la classe s’affiche en direct.
 
 Vous apprenez en réparant : la requête, la clé, les codes d’erreur, le modèle sans mémoire, les jetons et le prix, l’extraction de factures, la décision avec un seuil, les outils, la boucle d’un agent, la recherche dans les documents. Le nom de la notion arrive **après** la réussite.
 
@@ -53,25 +53,25 @@ La clé prouve à OpenAI qui paie l’appel. Deux façons de la donner au labo :
 
 ## Le jeu
 
-| | Panne | Ce que vous réparez | Ce que vous apprenez |
-|---|---|---|---|
-| 1 | **Allô ?** | Une requête écrite à la main, avec trois erreurs | Verbe, adresse, clé, corps ; lire un message d’erreur |
-| 2 | **Le mot de passe** | Le modèle doit répondre un texte exact, 3 fois de suite | Un modèle ne répond pas toujours pareil ; la consigne |
-| 3 | **L’amnésique** | L’assistant a oublié le rendez-vous de la cliente | Le modèle ne se souvient de rien : on renvoie toute la conversation |
-| 4 | **Le radin** | Une petite question qui coûte beaucoup trop cher | Jetons, réflexion, taille du modèle : ce qui fait le prix |
-| 5 | **La facture** | Extraire 6 champs d’une facture PDF, juste, 3 fois | Le format imposé (schéma JSON) |
-| 6 | **Le piège** | Une facture sans IBAN, et le modèle en invente un | Autoriser « vide » plutôt que l’invention |
-| 7 | **Le trieur** | Trier 10 e-mails sans erreur automatique | Décision avec une probabilité, seuil, ce qui passe à l’humain |
-| 8 | **L’outil** | Le modèle ne sait pas lire l’agenda | Le modèle écrit, le programme agit (appel d’outil) |
-| 9 | **Vous êtes le programme** | Rendre au modèle le résultat de l’outil, à la main | La boucle : appel, résultat, réponse |
-| 10 | **Les documents** | Répondre juste avec le moins de texte possible | Chercher avant de répondre (RAG), par le sens (embeddings) |
-| BOSS | **L’agent** | Un agent qui doit faire un avoir… sans tout casser | Agent = modèle + outils + boucle ; l’humain valide |
+| | Où, chez qui | Panne | Ce que vous réparez | Ce que vous apprenez |
+|---|---|---|---|---|
+| 1 | Bulle, Garage des Alpes | **Allô ?** | Une requête écrite à la main, avec trois erreurs | Verbe, adresse, clé, corps ; lire un message d’erreur |
+| 2 | Gruyères, Auberge du Château | **Le mot de passe** | Le wifi : le modèle doit répondre un texte exact, 3 fois de suite | Un modèle ne répond pas toujours pareil ; la consigne |
+| 3 | Montreux, cabinet dentaire | **L’amnésique** | L’assistant a oublié le rendez-vous de la patiente | Le modèle ne se souvient de rien : on renvoie toute la conversation |
+| 4 | Vevey, chocolaterie | **Le radin** | Une petite question qui coûte beaucoup trop cher | Jetons, réflexion, taille du modèle : ce qui fait le prix |
+| 5 | Fribourg, fiduciaire | **La facture** | Extraire 6 champs d’une facture PDF, juste, 3 fois | Le format imposé (schéma JSON) |
+| 6 | Fribourg, fiduciaire | **Le piège** | Une facture sans IBAN, et le modèle en invente un | Autoriser « vide » plutôt que l’invention |
+| 7 | Auvernier, domaine viticole | **Le trieur** | Trier 10 e-mails de la cave sans erreur automatique | Décision avec une probabilité, seuil, ce qui passe à l’humain |
+| 8 | Yverdon, salon de coiffure | **L’outil** | Le modèle ne sait pas lire l’agenda du salon | Le modèle écrit, le programme agit (appel d’outil) |
+| 9 | Yverdon, salon de coiffure | **Vous êtes le programme** | Rendre au modèle le résultat de l’outil, à la main | La boucle : appel, résultat, réponse |
+| 10 | Nyon, régie immobilière | **Les documents** | Répondre juste avec le moins de texte possible | Chercher avant de répondre (RAG), par le sens (embeddings) |
+| BOSS | Genève, magasin de vélos | **L’agent** | Un agent qui doit préparer un avoir… sans tout casser | Agent = modèle + outils + boucle ; l’humain valide |
 
 **Trois étoiles par panne** : réparée, bonus (un défi en plus), sans aide. Chaque réussite donne un code à recopier.
 
-**Marcel le mécano** apparaît quand ça bloque : il traduit les erreurs, donne un indice, ou demande à l’IA de lire votre requête. **ChatGPT, Claude ou Copilot sont permis**, comme au travail : le bouton « Copier pour ChatGPT / Claude » prépare tout. Mais l’étoile « sans aide » est perdue.
+**Marcel, le dépanneur de l’agence,** apparaît quand ça bloque : il traduit les erreurs, donne un indice, ou demande à l’IA de lire votre requête. **ChatGPT, Claude ou Copilot sont permis**, comme au travail : le bouton « Copier pour ChatGPT / Claude » prépare tout. Mais l’étoile « sans aide » est perdue.
 
-Les entreprises, clients, factures et e-mails sont **inventés** (le Garage des Alpes SA, à Bulle, n’existe pas). N’envoyez pas de données réelles ou personnelles : tout ce que vous envoyez part chez OpenAI.
+Les entreprises, clients, factures et e-mails sont **inventés** : aucun des neuf clients n’existe. N’envoyez pas de données réelles ou personnelles : tout ce que vous envoyez part chez OpenAI.
 
 ## Le bac à sable
 
@@ -114,7 +114,8 @@ Tout se règle dans des fichiers lisibles, avec des commentaires en français. A
 
 ```
 public/jeu/niveaux.js   les 10 pannes et le boss : ticket, requête de départ, indices, juge  ← lisez un juge
-public/jeu/        le reste du jeu : carte 3D, Marcel, étoiles et codes, éditeur
+public/jeu/tournee.js   les clients de la tournée et leurs données (e-mails, agenda, documents)
+public/jeu/        le reste du jeu : carte 3D, scènes, robot, sons, Marcel, étoiles et codes, éditeur
 ateliers/          les réglages de chaque atelier : consignes, documents, questions, outils, données  ← commencez ici
   config.js        les modèles proposés et leurs prix
 donnees/           les factures PDF et les documents du garage

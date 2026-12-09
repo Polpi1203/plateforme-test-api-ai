@@ -3,6 +3,7 @@
 import { h, vider } from '../js/ui.js'
 import { NIVEAUX } from './niveaux.js'
 import * as M from './moteur.js'
+import { ETAPES } from './tournee.js'
 
 export async function rendre(racine, { ouvrirCle }) {
   M.declarerNiveaux(NIVEAUX)
@@ -14,7 +15,8 @@ export async function rendre(racine, { ouvrirCle }) {
     return { id: n.id, titre: n.titre, boss: n.boss, etat: f.reussi ? 'fait' : M.estOuvert(NIVEAUX, i) ? 'ouvert' : 'ferme', etoiles: M.etoiles(f) }
   })
   const position = Math.max(0, stations.findIndex((s) => s.etat === 'ouvert') === -1 ? stations.length - 1 : stations.findIndex((s) => s.etat === 'ouvert'))
-  const vue = Number(localStorage.getItem('labo:jeu:position-vue') ?? 0)
+  const vueBrute = localStorage.getItem('labo:jeu:position-vue')
+  const vue = vueBrute === null ? -1 : Number(vueBrute)
   localStorage.setItem('labo:jeu:position-vue', position)
   const courant = NIVEAUX[position]
   const fini = stations.every((s) => s.etat === 'fait')
@@ -26,7 +28,7 @@ export async function rendre(racine, { ouvrirCle }) {
     h(
       'header',
       { class: 'carte-tete' },
-      h('div', {}, h('p', { class: 'surtitre' }, 'Le Garage des Alpes a acheté une IA'), h('h1', {}, fini ? 'Le garage tourne. Bravo.' : 'Rien ne marche. À vous.')),
+      h('div', {}, h('p', { class: 'surtitre' }, 'La tournée des clients romands'), h('h1', {}, fini ? 'Tournée bouclée. Bravo.' : t.reussis ? `${t.reussis} panne${t.reussis > 1 ? 's' : ''} réparée${t.reussis > 1 ? 's' : ''} sur ${NIVEAUX.length}. On roule.` : 'Rien ne marche. En route.')),
       h('div', { class: 'compteurs' }, bloc('★', `${t.etoiles} / ${t.max}`, 'étoiles'), bloc('🔧', `${t.reussis} / ${NIVEAUX.length}`, 'pannes réparées'), bloc('⏱', M.chrono(t.temps), 'temps de réparation')),
     ),
     h(
@@ -36,11 +38,12 @@ export async function rendre(racine, { ouvrirCle }) {
       h(
         'div',
         { class: 'carte-cartouche' },
-        h('p', { class: 'surtitre' }, fini ? 'Terminé' : courant.boss ? 'Le boss vous attend' : `Prochaine panne · ${courant.lieu}`),
-        h('h2', {}, fini ? `${t.etoiles} étoiles sur ${t.max}` : courant.titre),
+        h('p', { class: 'surtitre' }, fini ? 'Tournée terminée' : `${courant.boss ? 'Dernier client' : 'Prochain client'} · ${ETAPES[courant.id]?.ville ?? courant.lieu}`),
+        h('h2', {}, fini ? `${t.etoiles} étoiles sur ${t.max}` : ETAPES[courant.id]?.client ?? courant.titre),
+        !fini && h('p', { class: 'cartouche-panne' }, courant.boss ? 'BOSS · ' : `Panne ${courant.id} · `, courant.titre),
         !fini && h('p', { class: 'petit' }, courant.ticket),
         h('a', { class: 'btn rouge gros', href: `#/jeu/${courant.id}` }, fini ? 'Rejouer le boss' : 'Y aller →'),
-        h('p', { class: 'discret petit' }, 'Faites tourner la carte à la souris. Cliquez sur une étape déjà ouverte pour y retourner.'),
+        h('p', { class: 'discret petit' }, 'Glissez pour tourner, molette pour zoomer, clic droit pour vous déplacer. Cliquez sur une étape déjà faite pour la rejouer.'),
       ),
     ),
     h(
@@ -52,7 +55,8 @@ export async function rendre(racine, { ouvrirCle }) {
           { class: `puce-niveau ${s.etat}${s.boss ? ' boss' : ''}`, href: s.etat === 'ferme' ? undefined : `#/jeu/${s.id}` },
           h('b', {}, s.boss ? 'BOSS' : s.id),
           ' ',
-          s.titre,
+          (ETAPES[s.id]?.ville ?? '').replace(/ \(.*\)/, '').replace('-les-Bains', ''),
+          h('span', { class: 'puce-titre' }, ' · ' + s.titre),
           s.etat === 'fait' && h('span', { class: 'e' }, ' ' + '★'.repeat(s.etoiles) + '☆'.repeat(3 - s.etoiles)),
           s.etat === 'ferme' && ' 🔒',
         ),
@@ -70,7 +74,7 @@ export async function rendre(racine, { ouvrirCle }) {
           { class: 'regles' },
           h('li', {}, h('b', {}, '★ Réparé'), ' : le juge valide tout.'),
           h('li', {}, h('b', {}, '★ Bonus'), ' : un défi en plus, écrit dans chaque niveau.'),
-          h('li', {}, h('b', {}, '★ Sans aide'), ' : ni indice, ni Marcel, ni copie pour ChatGPT.'),
+          h('li', {}, h('b', {}, '★ Sans aide'), ' : ni indice, ni Marcel le dépanneur, ni copie pour ChatGPT.'),
           h('li', {}, 'ChatGPT, Claude, Copilot : permis. Comme au travail. Mais ça coûte l’étoile « sans aide » si vous passez par Marcel.'),
         ),
       ),
@@ -90,13 +94,14 @@ export async function rendre(racine, { ouvrirCle }) {
   let carte = null
   try {
     const { creerCarte3D } = await import('./carte3d.js')
-    carte = creerCarte3D(scene3d, { stations, position, depuis: Math.min(vue, position), surClic: (id) => (location.hash = `#/jeu/${id}`) })
+    if (!page.isConnected) return
+    carte = creerCarte3D(scene3d, { stations, position, depuis: vue < 0 ? -1 : Math.min(vue, position), surClic: (id) => (location.hash = `#/jeu/${id}`) })
   } catch (e) {
     console.warn('Carte 3D indisponible', e)
   }
   if (!carte) {
     scene3d.classList.add('plate')
-    scene3d.append(h('p', { class: 'discret' }, 'La carte en 3D ne s’affiche pas sur cet ordinateur. La liste des pannes ci-dessous fait le même travail.'))
+    scene3d.append(h('p', { class: 'discret' }, 'La carte en 3D ne s’affiche pas sur cet ordinateur. La liste des clients ci-dessous fait le même travail.'))
   }
   return () => carte?.detruire()
 }
@@ -117,10 +122,10 @@ function accueil(racine) {
       h(
         'div',
         { class: 'accueil-boite' },
-        h('p', { class: 'surtitre' }, 'BFIA · Module 2 · Le jeu de l’API'),
-        h('h1', {}, 'Le Garage des Alpes a acheté une IA.', h('br'), h('span', { style: { color: 'var(--rouge)' } }, 'Rien ne marche.')),
-        h('p', { class: 'chapeau' }, 'Dix pannes et un boss. Chaque panne est une vraie requête à l’API d’OpenAI, cassée ou à moitié écrite. Vous la réparez, vous l’envoyez, un juge dit si c’est bon.'),
-        h('ul', { class: 'regles grand' }, h('li', {}, '3 étoiles par panne : réparé, bonus, sans aide'), h('li', {}, 'Marcel le mécano vous aide si ça bloque'), h('li', {}, 'ChatGPT et Claude sont permis')),
+        h('p', { class: 'surtitre' }, 'BFIA · Module 2 · La tournée des clients romands'),
+        h('h1', {}, 'Neuf clients ont branché une IA.', h('br'), h('span', { style: { color: 'var(--rouge)' } }, 'Rien ne marche.')),
+        h('p', { class: 'chapeau' }, 'Vous êtes l’équipe IA d’une agence de Lausanne. Votre camionnette fait la tournée des clients, de Bulle à Genève. Chez chacun, une vraie requête à l’API d’OpenAI est cassée ou à moitié écrite. Vous la réparez, vous l’envoyez, les voyants passent au vert.'),
+        h('ul', { class: 'regles grand' }, h('li', {}, 'Dix pannes chez neuf clients, puis un boss à Genève'), h('li', {}, '3 étoiles par panne : réparé, bonus, sans aide'), h('li', {}, 'Marcel, le dépanneur de l’agence, vous aide si ça bloque'), h('li', {}, 'ChatGPT et Claude sont permis')),
         h('div', { class: 'ligne' }, champ, h('button', { class: 'btn rouge gros', onclick: partir }, 'Commencer')),
         h('p', { class: 'discret petit' }, 'N’oubliez pas la clé API : bouton en haut à droite.'),
       ),
